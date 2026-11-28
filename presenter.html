@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presenter view · NURS 312</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  :root { --bg: #070a12; --panel: #0d1220; --ink: #eef2fa; --dim: #8f9bb3; --blue: #8ec5ff; --red: #e0596c; --amber: #f2b45a; --line: rgba(142,197,255,.18); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: "Inter Tight", "Segoe UI", sans-serif; overflow: hidden; }
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+  #wrap { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+  #top { display: flex; gap: 22px; align-items: center; padding: 10px 18px; background: #0a0f1b; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap; overflow: hidden; }
+  #top .k { color: var(--dim); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-right: 6px; }
+  #top .big { font-size: 22px; font-weight: 600; }
+  #title { overflow: hidden; text-overflow: ellipsis; flex: 1; }
+  #clock { color: var(--dim); }
+  #timer { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #main { display: grid; grid-template-columns: 1.45fr 1fr; grid-template-rows: auto 1fr; gap: 14px; padding: 14px 18px; min-height: 0; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 0; }
+  .lab { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; display: flex; justify-content: space-between; gap: 10px; }
+  .screen { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #000; border-radius: 4px; }
+  .screen iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  #pbar { height: 6px; background: rgba(142,197,255,.12); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  #pbar i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .3s; }
+  #nextname { font-size: 16px; color: var(--dim); margin-top: 8px; }
+  #handover { margin-top: 10px; padding: 12px 14px; border-radius: 6px; background: rgba(242,180,90,.14); border: 1px solid rgba(242,180,90,.5); color: var(--amber); font-size: 22px; font-weight: 600; display: none; }
+  #notesbox { grid-column: 1; grid-row: 2; overflow: auto; }
+  #notes { font-size: 34px; line-height: 1.4; white-space: pre-wrap; }
+  #side { display: flex; flex-direction: column; gap: 14px; min-height: 0; grid-column: 2; grid-row: 1 / 3; }
+  #nowbox { grid-column: 1; grid-row: 1; }
+  #parts { overflow: auto; flex: 1; }
+  .prow { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 6px 4px; border-bottom: 1px solid rgba(142,197,255,.08); font-size: 16px; }
+  .prow.now { background: rgba(142,197,255,.08); font-weight: 600; }
+  .prow .t { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+  .amber { color: var(--amber); } .red { color: var(--red); }
+  #partNow { font-size: 26px; font-weight: 600; font-family: "JetBrains Mono", monospace; }
+  #btns { display: flex; gap: 10px; }
+  button { flex: 1; font: 600 18px "Inter Tight", sans-serif; padding: 14px 10px; border-radius: 6px; border: 1px solid var(--line); background: #111a2e; color: var(--ink); cursor: pointer; }
+  button:hover { background: #18243f; }
+  button.primary { background: #1f3b66; }
+  #warn { display: none; position: fixed; left: 50%; top: 70px; transform: translateX(-50%); background: #3a1d22; border: 1px solid var(--red); color: #ffd7dc; padding: 12px 18px; border-radius: 8px; font-size: 17px; z-index: 5; max-width: 80%; }
+  #blankstate { color: var(--amber); font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="top">
+    <span><span class="k">Click</span><span class="big mono" id="clickno">–</span></span>
+    <span><span class="k">Page</span><span class="big mono" id="pageno">–</span></span>
+    <span id="title"><span class="k">Title</span><span id="ttl">–</span> <span class="mono" style="color:var(--dim)" id="bname"></span></span>
+    <span><span class="k">Presenter</span><span class="big" id="pres">–</span></span>
+    <span id="blankstate"></span>
+    <span id="clock" class="mono">--:--</span>
+    <span><span class="k">Total</span><span id="timer" class="mono">0:00</span><span class="mono" style="color:var(--dim)"> / 20:00</span></span>
+  </div>
+  <div id="main">
+    <div class="box" id="nowbox">
+      <div class="lab"><span>Now · what the audience sees</span><span id="nowlab"></span></div>
+      <div class="screen" id="nowscreen"><iframe id="mirror" src="index.html?mode=mirror"></iframe></div>
+      <div id="pbar"><i></i></div>
+    </div>
+    <div id="side">
+      <div class="box">
+        <div class="lab"><span>Next click</span><span id="nextlab"></span></div>
+        <div class="screen" id="nextscreen"><iframe id="preview" src="index.html?mode=preview"></iframe></div>
+        <div id="nextname"></div>
+        <div id="handover"></div>
+      </div>
+      <div class="box" id="parts">
+        <div class="lab"><span>Time per part</span><span>this part: <span id="partNow">0:00</span></span></div>
+        <div id="partlist"></div>
+      </div>
+      <div id="btns">
+        <button id="bBack">◀ Back</button><button id="bNext" class="primary">Next ▶</button><button id="bBlack">Black</button><button id="bReset">Reset timer</button>
+      </div>
+    </div>
+    <div class="box" id="notesbox">
+      <div class="lab"><span>Speaker notes</span><span>Next / Back / B work in this window too</span></div>
+      <div id="notes">Waiting for the show… If this stays empty, go to the show window and press P.</div>
+    </div>
+  </div>
+</div>
+<div id="warn"></div>
+
+<script>
+(function () {
+  'use strict';
+  var show = window.opener || null, S = null, startedAt = null, partTime = {}, lastTick = Date.now(), ready = { mirror: false, preview: false };
+  var mirror = document.getElementById('mirror'), preview = document.getElementById('preview');
+  function $(id) { return document.getElementById(id); }
+  function fmt(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+  try { var saved = JSON.parse(localStorage.getItem('nurs312-timer') || 'null'); if (saved) { startedAt = saved.startedAt; partTime = saved.partTime || {}; } } catch (e) { }
+  function save() { try { localStorage.setItem('nurs312-timer', JSON.stringify({ startedAt: startedAt, partTime: partTime })); } catch (e) { } }
+
+  function fit() {
+    [['nowscreen', mirror], ['nextscreen', preview]].forEach(function (p) { var w = $(p[0]).clientWidth; p[1].style.transform = 'scale(' + (w / 1920) + ')'; });
+  }
+  window.addEventListener('resize', fit); fit();
+
+  function cmd(c) { if (!show || show.closed) { warn(); return; } show.postMessage({ type: 'cmd', cmd: c }, '*'); }
+  function warn() { var w = $('warn'); w.style.display = 'block'; w.textContent = 'Not connected to the show. Open the show (index.html), then press P there to open this window.'; }
+  function hello() { if (show && !show.closed) { try { show.postMessage({ type: 'hello' }, '*'); } catch (e) { } } else warn(); }
+  setInterval(hello, 2000); hello();
+
+  function drive(animate) {
+    if (!S) return;
+    try { mirror.contentWindow.postMessage({ type: 'goto', i: S.i, animate: animate, blank: S.blank }, '*'); } catch (e) { }
+    try { preview.contentWindow.postMessage({ type: 'goto', i: Math.min(S.i + 1, S.total - 1), animate: false }, '*'); } catch (e) { }
+  }
+  mirror.addEventListener('load', function () { setTimeout(function () { drive(false); }, 1200); });
+  preview.addEventListener('load', function () { setTimeout(function () { drive(false); }, 1200); });
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'ready') { drive(false); return; }
+    if (d.type !== 'state') return;
+    $('warn').style.display = 'none';
+    var prev = S; S = d;
+    if (!startedAt && d.i > 0) { startedAt = d.startedAt || Date.now(); save(); }
+    $('clickno').textContent = d.i + ' / ' + (d.total - 1);
+    $('pageno').textContent = d.page > 0 ? d.page + ' / ' + d.pages : 'Start / ' + d.pages;
+    $('ttl').textContent = d.title; $('bname').textContent = '· ' + d.beat;
+    $('pres').textContent = d.presenter || '—';
+    $('blankstate').textContent = d.blank ? (d.blank === 'black' ? '■ BLACK SCREEN' : '□ WHITE SCREEN') : '';
+    $('notes').textContent = d.notes || '(no notes for this click)';
+    $('nowlab').textContent = d.beat;
+    $('nextlab').textContent = d.next ? d.next : 'end of show';
+    $('nextname').textContent = d.next ? 'Next: ' + d.next + (d.nextTitle && d.nextTitle !== d.title ? '  ·  new page: ' + d.nextTitle : '') : 'This is the last click.';
+    var h = $('handover');
+    if (d.handover) { h.style.display = 'block'; h.textContent = 'Next presenter: ' + d.handover.name + '  (in ' + d.handover.clicks + ' click' + (d.handover.clicks === 1 ? '' : 's') + ')'; }
+    else h.style.display = 'none';
+    $('pbar').firstElementChild.style.width = (d.total > 1 ? d.i / (d.total - 1) * 100 : 0) + '%';
+    drive(d.animate && prev && Math.abs(prev.i - d.i) === 1);
+    renderParts();
+  });
+
+  function renderParts() {
+    if (!S) return;
+    var html = '';
+    (S.parts || []).forEach(function (p, k) {
+      var used = partTime[k + 1] || 0, target = (p.minutes || 0) * 60, cls = '';
+      if (target) { if (used > target) cls = 'red'; else if (used > target * 0.85) cls = 'amber'; }
+      html += '<div class="prow' + (S.part === k + 1 ? ' now' : '') + '"><span>' + (k + 1) + '. ' + esc(p.name) + '</span><span class="t ' + cls + '">' + fmt(used) + ' / ' + fmt(target) + '</span></div>';
+      if (S.part === k + 1) { var pn = $('partNow'); pn.textContent = fmt(used) + ' / ' + fmt(target); pn.className = cls; }
+    });
+    $('partlist').innerHTML = html;
+  }
+
+  setInterval(function () {
+    var now = Date.now(), dt = (now - lastTick) / 1000; lastTick = now;
+    var d = new Date(); $('clock').textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    if (startedAt && S) {
+      partTime[S.part] = (partTime[S.part] || 0) + dt;
+      var tot = (now - startedAt) / 1000, t = $('timer');
+      t.textContent = fmt(tot); t.className = 'mono ' + (tot > 1200 ? 'red' : tot > 1080 ? 'amber' : '');
+      save(); renderParts();
+    }
+  }, 250);
+
+  $('bNext').onclick = function () { cmd('next'); };
+  $('bBack').onclick = function () { cmd('back'); };
+  $('bBlack').onclick = function () { cmd('black'); };
+  $('bReset').onclick = function () { startedAt = (S && S.i > 0) ? Date.now() : null; partTime = {}; save(); $('timer').textContent = '0:00'; renderParts(); };
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    var k = e.key, c = null;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'n', 'N', 'Enter'].indexOf(k) >= 0) c = 'next';
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(k) >= 0) c = 'back';
+    else if (k === 'b' || k === 'B' || k === '.') c = 'black';
+    else if (k === 'w' || k === 'W' || k === ',') c = 'white';
+    else if (k === 'Home') c = 'first'; else if (k === 'End') c = 'last';
+    if (k === 'F5') e.preventDefault();
+    if (c) { e.preventDefault(); cmd(c); }
+  });
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>
