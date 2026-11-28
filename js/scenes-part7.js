@@ -20,13 +20,13 @@ Deck.extras.part7 = function (B) {
 
   K.page(B, {
     title: 'Group reflection', key: 'reflection',
-    cloud: ['ring6', { x: 2.75, y: 0.1, z: 0, scale: 0.42, tilt: 1.0, spin: 0.12, lock: 0, opacity: 0.6, swirl: 1.4 }],
+    cloud: ['ring6', { x: 2.9, y: 1.6, z: 0, scale: 0.2, tilt: 1.0, spin: 0.12, lock: 0, opacity: 0.6, swirl: 1.4 }],
     notes: [
       'Our group reflection, using Gibbs\' reflective cycle.',
-      '[GROUP TO WRITE] Description and feelings.',
-      '[GROUP TO WRITE] Evaluation and analysis.',
-      '[GROUP TO WRITE] Conclusion and action plan.',
-      '[GROUP TO WRITE] One learning point from each member, and what we learned about teamwork.'
+      'Description: we cared for F.S. and his family from severe pain on admission to a discharge plan. Feelings: we were concerned to see a young child in so much pain and so afraid of needles, we felt for his mother, who blamed herself for the missed doses, and our confidence grew as his pain came down.',
+      'Evaluation: what went well was multimodal pain relief with comfort measures, his pain was 3 out of 10 by day 3, and teach-back, his mother named five warning signs. What was harder: assessing pain in a frightened child, and hydroxyurea adherence, which was only 2 of 3 days. Analysis: care that fitted his age and involved his family worked; adherence needs practical support over time, not a single teaching session.',
+      'Conclusion: pain control, hydration and family education have to go together, and the family is the key to preventing the next crisis. Action plan: next time we will use the FACES scale and distraction from the first contact, start teach-back early, involve the pharmacist and clinic nurse for adherence, and check vaccines on admission.',
+      'One learning point from each of us, as shown on the slide. And on teamwork: we split the case by section and then reviewed each other\'s parts, which kept it consistent; our main challenge was time. Now our references.'
     ]
   });
 

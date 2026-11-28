@@ -22,7 +22,7 @@ var WHO_BOYS = {
     [13.2, 14.0, 15.3, 16.8, 18.3], [13.2, 14.1, 15.3, 16.9, 18.4], [13.2, 14.1, 15.4, 16.9, 18.5], [13.2, 14.1, 15.4, 17.0, 18.6],
     [13.3, 14.2, 15.5, 17.1, 18.8], [13.3, 14.2, 15.5, 17.2, 18.9], [13.3, 14.3, 15.6, 17.3, 19.0], [13.4, 14.3, 15.7, 17.4, 19.2], [13.4, 14.4, 15.7, 17.5, 19.4]] }
 };
-// F.S.: measured value, plotted at 72 months (6 y 0 m; exact months not recorded in the case file)
+// F.S.: measured value, plotted at 72 months (exactly 6 y 0 m, confirmed by the group)
 var FS_GROWTH = { ageMonths: 72, weight: 18, height: 112, bmi: 18 / (1.12 * 1.12) };
 
 function whoZ(lms, x) { var L = lms[0], M = lms[1], S = lms[2]; return (Math.pow(x / M, L) - 1) / (L * S); }
@@ -97,7 +97,7 @@ Deck.extras.part4 = function (B) {
     title: 'Growth', key: 'growth',
     cloud: ['growth', { x: 0, y: -1.2, z: -3, scale: 0.9, tilt: 0, spin: 0, lock: 1, lockAngle: 0, opacity: 0.05, swirl: 1 }],
     notes: [
-      'We plotted F.S. on the WHO 2007 growth reference for boys aged 5 to 19. These are the 3rd, 15th, 50th, 85th and 97th percentile lines. Note: the case file gives his age as 6 years, so we plotted him at 6 years 0 months.',
+      'We plotted F.S. on the WHO 2007 growth reference for boys aged 5 to 19. These are the 3rd, 15th, 50th, 85th and 97th percentile lines. He is exactly 6 years old, so we plotted him at 6 years 0 months.',
       'Weight 18 kg: about the ' + ordinal(pc('weight')) + ' percentile. Within the normal range, on the lower side.',
       'Height 112 cm: about the ' + ordinal(pc('height')) + ' percentile. Also normal, on the lower side.',
       'BMI 14.3: about the ' + ordinal(pc('bmi')) + ' percentile, normal. So his growth is proportionate but below the median, which is a common pattern in children with sickle cell disease. We will keep tracking his growth at clinic visits.'
