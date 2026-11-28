@@ -2,512 +2,626 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>GDM with Macrosomia · NURS 231</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/scenes.css">
+<title>NURS 312 · Sickle Cell Disease with Vaso-occlusive Crisis · Case Study</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/show.css">
 </head>
-<body>
-<div id="stage">
-  <div id="bggrad"></div>
-  <canvas id="cloud" width="1920" height="1080"></canvas>
+<body class="on-start">
 
-  <!-- ============ 1 · TITLE ============ -->
-  <section class="scene" id="s-title">
-    <div class="head title-head">
-      <div class="kicker">Case 2 · NURS 231</div>
-      <h1 class="h1"><span class="t1">Gestational Diabetes Mellitus</span><br><span class="serif t2">with Macrosomia</span></h1>
-      <div class="meta">
-        <div class="m1">Sulaiman AlRajhi University · College of Nursing</div>
-        <div class="m2">Dr Heba Ahmed Osman · First Semester 2026/2027</div>
-      </div>
-    </div>
-    <div class="team">
-      <div class="lab">Presentation team</div>
-      <div class="rule"></div>
-      <div class="row"><span class="nm">Rakan Alsuwaida</span><span class="id">241110164</span><span class="pt">Introduction &amp; Part 1</span></div>
-      <div class="row"><span class="nm">Abdulelah Aljohani</span><span class="id">241110046</span><span class="pt">Part 2</span></div>
-      <div class="row"><span class="nm">Meshari Alshahrani</span><span class="id">241110153</span><span class="pt">Part 3</span></div>
-      <div class="row"><span class="nm">Abdullah Alsalamah</span><span class="id">241110156</span><span class="pt">Parts 4 &amp; 5</span></div>
-    </div>
-  </section>
+<div id="viewport">
+  <div id="stage">
+    <div id="bg"></div>
+    <canvas id="cloud"></canvas>
+    <div id="vignette"></div>
+    <div id="grain"></div>
 
-  <!-- ============ 2 · CASE OVERVIEW ============ -->
-  <section class="scene" id="s-overview">
-    <div class="head">
-      <div class="kicker">Case overview <span class="tag">Illustrative teaching composite</span></div>
-      <h2 class="h2">One case, <span class="serif">from diagnosis to birth</span></h2>
-    </div>
-    <div class="profile">
-      <div class="lab">Profile</div>
-      <div class="age"><span class="num" data-to="34">34</span><span class="unit">-year-old<br>Saudi woman</span></div>
-      <ul>
-        <li><b>G4P3</b> · previous <b>4200 g</b> infant</li>
-        <li>Family history of type 2 diabetes</li>
-        <li>82 kg · 158 cm</li>
-      </ul>
-    </div>
-    <div class="delivery">
-      <div class="lab">38 weeks · delivery</div>
-      <div class="wt"><span class="num" data-to="4480" data-comma="1">4,480</span><span class="unit">g</span></div>
-      <div class="sub">male infant · induction at 38 weeks</div>
-      <div class="chips"><span>Shoulder dystocia</span><span>Uterine atony</span><span>Newborn hypoglycemia</span></div>
-    </div>
-    <svg class="timeline" viewBox="0 0 1680 230" width="1680" height="230">
-      <path class="axis draw" pathLength="1" d="M0 120 H1680"/>
-      <g class="ticks"></g>
-      <g class="mk mk26"><circle cx="210" cy="120" r="11"/><path class="draw" pathLength="1" d="M210 106 V40"/><text x="210" y="28">26 wk · Diagnosis</text></g>
-      <g class="mk mk29"><circle cx="525" cy="120" r="11"/><path class="draw" pathLength="1" d="M525 134 V190"/><text x="525" y="216">29 wk · Insulin started</text></g>
-      <g class="mk mk35"><circle cx="1155" cy="120" r="11"/><path class="draw" pathLength="1" d="M1155 106 V40"/><text x="1275" y="28" style="text-anchor:end">~35 wk · Self-reduced insulin while fasting (Ramadan)</text></g>
-      <g class="mk mk38 hot"><circle cx="1470" cy="120" r="14"/><path class="draw" pathLength="1" d="M1470 136 V190"/><text x="1470" y="216">38 wk · Induction</text></g>
-    </svg>
-  </section>
+    <div id="scenes">
 
-  <!-- ============ 3 · MECHANISM ============ -->
-  <section class="scene" id="s-mech" style="--acc: var(--amber)">
-    <div class="head">
-      <div class="kicker">Part 1 · Condition analysis</div>
-      <h2 class="h2">How maternal glucose <span class="serif">affects the newborn</span></h2>
-    </div>
-    <canvas class="fx barrier" width="1180" height="250" style="left:120px; top:352px"></canvas>
-    <div class="legend"><span class="g">● glucose</span><span class="i">● maternal insulin</span></div>
-    <div class="cols four steps">
-      <div class="col"><div class="n">01</div><div class="lab">Placental hormones</div><div class="rule"></div><ul><li class="plain">Insulin resistance rises. Beta-cell compensation is inadequate.</li></ul></div>
-      <div class="col"><div class="n">02</div><div class="lab">Maternal hyperglycemia</div><div class="rule"></div><ul><li class="plain">Glucose crosses the placenta; maternal insulin does not.</li></ul></div>
-      <div class="col"><div class="n">03</div><div class="lab">Fetal hyperinsulinemia</div><div class="rule"></div><ul><li class="plain">Insulin promotes excessive truncal growth and macrosomia.</li></ul></div>
-      <div class="col"><div class="n">04</div><div class="lab">After birth</div><div class="rule"></div><ul><li class="plain">Maternal glucose stops, but infant insulin remains high: <b>hypoglycemia</b>.</li></ul></div>
-    </div>
-    <div class="foot risk"><span class="lab2">Risk factors</span> obesity · age &gt;30 · multiparity · family history · previous macrosomic baby <span class="src">(Murray et al., 2023; ACOG, 2020)</span></div>
-  </section>
+      <!-- =================== PART 1 · Title, introduction, disease overview =================== -->
+      <section class="scene" data-scene="Title">
+        <div class="logo-card" data-step="1"><img src="assets/logo/sru-logo.png" alt="Sulaiman Alrajhi University logo"></div>
+        <div class="kicker" style="margin-top:70px" data-step="1">NURS 312 · Pediatric Health Nursing Clinical · Case Study · Group M01</div>
+        <h1 class="display" style="margin-top:26px;max-width:1500px" data-step="1">Sickle Cell Disease with<br><em>Vaso&#8209;occlusive Crisis</em></h1>
+        <p class="lead" style="margin-top:24px;max-width:1500px" data-step="2">in a 6-year-old boy: a family-centred pediatric nursing case study</p>
+        <div class="facts" data-step="2">
+          <span class="chip blue">Child: F.S. · 6 years · male</span>
+          <span class="chip red">HbSS · acute vaso-occlusive crisis</span>
+          <span class="chip">General pediatric ward · day 2</span>
+          <span class="chip">College of Nursing · Sulaiman Alrajhi University</span>
+        </div>
+        <div class="members small-ok" data-step="3">
+          <div>Rakan Alrashidi<span>241110001</span></div>
+          <div>Abdullah Alsalamah<span>241110156</span></div>
+          <div>Abdulaziz Alrashidi<span>241110054</span></div>
+          <div>Rakan Alsuwaida<span>241110164</span></div>
+          <div>Ibrahim Alabiky<span>241110142</span></div>
+          <div>Salman Alayyaf<span>241110138</span></div>
+          <div>Ahmad Alheji<span>241110409</span></div>
+        </div>
+        <div class="src" data-step="3">Patient identified by initials only. Logo: Sulaiman Alrajhi University.</div>
+      </section>
 
-  <!-- ============ 4 · CLINICAL PICTURE ============ -->
-  <section class="scene" id="s-picture" style="--acc: var(--amber)">
-    <div class="head">
-      <div class="kicker">Part 1 · Clinical picture</div>
-      <h2 class="h2">Diagnosis and <span class="serif">potential complications</span></h2>
-    </div>
-    <div class="ogtt">
-      <div class="lab">75-g OGTT · case vs threshold (mg/dL)</div>
-      <svg viewBox="0 0 820 470" width="820" height="470">
-        <g class="grid"></g>
-        <path class="thr draw" pathLength="1" d="M120 293 L400 117 L680 170"/>
-        <path class="case draw" pathLength="1" d="M120 274 L400 85 L680 145"/>
-        <g class="pts thr-pts"><circle cx="120" cy="293" r="8"/><circle cx="400" cy="117" r="8"/><circle cx="680" cy="170" r="8"/></g>
-        <g class="pts case-pts"><circle cx="120" cy="274" r="10"/><circle cx="400" cy="85" r="10"/><circle cx="680" cy="145" r="10"/></g>
-        <g class="vals thr-vals"><text x="120" y="330">92</text><text x="400" y="154">180</text><text x="680" y="207">153</text></g>
-        <g class="vals case-vals"><text x="120" y="252" data-to="101">101</text><text x="400" y="62" data-to="196">196</text><text x="680" y="122" data-to="168">168</text></g>
-        <g class="xl"><text x="120" y="452">Fasting</text><text x="400" y="452">1 hour</text><text x="680" y="452">2 hours</text></g>
-      </svg>
-      <div class="key"><span class="k-case">— case</span><span class="k-thr">- - threshold</span></div>
-      <div class="cap1">One value at or above threshold diagnoses GDM. Screen at 24–28 weeks.</div>
-    </div>
-    <div class="cols two comp">
-      <div class="col"><div class="lab">Mother</div><div class="rule"></div><ul><li>Preeclampsia</li><li>Operative delivery</li><li>Postpartum hemorrhage</li><li>Future type 2 diabetes</li></ul></div>
-      <div class="col"><div class="lab">Fetus and newborn</div><div class="rule"></div><ul><li>Macrosomia and shoulder dystocia</li><li>Birth trauma / asphyxia</li><li>Hypoglycemia</li><li>Respiratory distress</li><li>Polycythemia / jaundice</li></ul></div>
-    </div>
-    <div class="foot"><div class="src">Often asymptomatic. Macrosomia: &gt;4000 or &gt;4500 g. LGA: &gt;90th centile. (ADA PPC, 2026a; ACOG, 2018, 2020)</div></div>
-  </section>
+      <section class="scene" data-scene="Meet F.S.">
+        <div class="kicker k-sec" data-step="1">1 · Child introduction</div>
+        <h2 data-step="1">Meet <em>F.S.</em></h2>
+        <div class="row" style="margin-top:30px">
+          <div class="col" style="flex:0 0 1060px">
+            <ul class="pts">
+              <li data-step="2">6-year-old Saudi boy with <b>HbSS</b>, found on newborn screening</li>
+              <li data-step="2">Day 2 on the general pediatric ward: <b>acute vaso-occlusive crisis</b></li>
+              <li data-step="3">2 days of runny nose, sore throat and poor drinking in hot weather</li>
+              <li class="r" data-step="3">Woke with severe pain in <b>both shins and the lower back</b>; refused to walk</li>
+              <li data-step="4">Now: IV fluids, scheduled analgesia, IV morphine as needed; mother at the bedside</li>
+            </ul>
+          </div>
+          <div class="col">
+            <div class="cards" style="flex-direction:column;max-width:420px;margin-left:auto">
+              <div class="card stat" data-step="1"><span class="num" data-count="18">0</span><span class="num" style="font-size:40px"> kg</span><span class="lbl">weight used for every dose and fluid calculation</span></div>
+              <div class="card stat" data-step="3"><span class="num red">8</span><span class="num" style="font-size:40px">/10 → </span><span class="num">6</span><span class="num" style="font-size:40px">/10</span><span class="lbl">pain on Wong-Baker FACES: admission → now</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="src" data-step="1">Source: group case study file (de-identified).</div>
+      </section>
 
-  <!-- ============ 5 · CLINICAL DATA ============ -->
-  <section class="scene" id="s-data" style="--acc: var(--teal)">
-    <div class="head">
-      <div class="kicker">Part 2 · Clinical data</div>
-      <h2 class="h2">Interpreting the <span class="serif">clinical findings</span></h2>
-    </div>
-    <div class="cols">
-      <div class="col"><div class="lab">Maternal glucose</div><div class="rule"></div>
-        <div class="kv"><span class="v num red" data-to="118">118</span><span class="k">fasting mg/dL<br><i>target &lt;95</i></span></div>
-        <div class="kv"><span class="v num red" data-to="172">172</span><span class="k">1-hour mg/dL<br><i>target &lt;140</i></span></div>
-        <div class="kv"><span class="v num red" data-to="6.4" data-dec="1" data-post="%">6.4%</span><span class="k">HbA1c<br><i>target &lt;6%</i></span></div>
-        <ul class="tight"><li>Urine glucose 2+, ketones 1+</li><li>Hb 10.6 g/dL: mild anemia</li><li>BP 128/82, protein negative</li></ul>
-      </div>
-      <div class="col"><div class="lab">Fetal assessment</div><div class="rule"></div>
-        <div class="kv"><span class="v num" data-to="4350" data-comma="1">4,350</span><span class="k">EFW g<br><i>AC &gt;97th centile</i></span></div>
-        <ul class="tight"><li>Fundal height <b>42 cm</b> at 38 wk</li><li>AFI <b>26 cm</b>: polyhydramnios</li><li>NST: 140 bpm, moderate variability, accelerations, no decelerations</li></ul>
-      </div>
-      <div class="col"><div class="lab">Clinical judgment</div><div class="rule"></div>
-        <ul><li>Poor A2GDM control supported delivery at 38 weeks.</li><li>Reassuring NST does not remove dystocia risk.</li><li>EFW &lt;4500 g: discuss delivery options.</li><li>PPH and symptomatic newborn hypoglycemia require urgent care.</li></ul>
-      </div>
-    </div>
-    <div class="foot"><div class="src">ADA PPC (2026b); ACOG (2018, 2020). A single normal BP does not exclude later hypertensive disease.</div></div>
-  </section>
+      <section class="scene" data-scene="Disease and numbers">
+        <div class="kicker k-sec" data-step="1">1 · Disease overview</div>
+        <h2 data-step="1">One changed letter in a gene, <em>a lifelong disease</em></h2>
+        <p class="lead" style="max-width:1300px;margin:6px 0 34px" data-step="1">Autosomal recessive. In the β-globin gene, valine replaces glutamic acid at position 6, making <b>haemoglobin S</b>. HbSS is the most severe common form.</p>
+        <div class="cards" style="max-width:1660px">
+          <div class="card stat" style="flex:1" data-step="2"><span class="num" data-count="7.74" data-dec="2">0</span><span class="num" style="font-size:40px"> million</span><span class="lbl">people living with SCD worldwide, 2021</span></div>
+          <div class="card stat" style="flex:1" data-step="2"><span class="num red" data-count="376000">0</span><span class="lbl">total SCD deaths, 2021: about 11× the 34,400 counted as "cause of death"</span></div>
+          <div class="card stat" style="flex:1" data-step="2"><span class="num red" data-count="81100">0</span><span class="lbl">of those deaths were children under 5 years</span></div>
+        </div>
+        <div class="cards" style="max-width:1660px;margin-top:22px">
+          <div class="card stat" style="flex:1" data-step="3"><span class="num" data-count="24">0</span><span class="num" style="font-size:40px"> per 10,000</span><span class="lbl">Saudi children with SCD (national survey of 45,682 children)</span></div>
+          <div class="card stat" style="flex:1" data-step="3"><span class="num red" data-count="145">0</span><span class="num" style="font-size:40px"> per 10,000</span><span class="lbl">in the Eastern Province, the highest region</span></div>
+          <div class="card stat" style="flex:1.2" data-step="4"><span class="num" style="font-size:52px">Consanguinity</span><span class="lbl">is linked to the high Saudi burden. The main painful complication is the vaso-occlusive crisis, a leading cause of admission.</span></div>
+        </div>
+        <div class="src" data-step="2">Thomson et al., 2023 (GBD 2021) · Al-Qurashi et al., 2008 · Hamed et al., 2024 · Brandow &amp; Liem, 2022</div>
+      </section>
 
-  <!-- ============ 6 · MATERNAL CALCULATIONS ============ -->
-  <section class="scene" id="s-calc1" style="--acc: var(--teal)">
-    <div class="head">
-      <div class="kicker">Part 2 · Show the working</div>
-      <h2 class="h2">Maternal <span class="serif">calculations</span></h2>
-    </div>
-    <div class="cols calc">
-      <div class="col"><div class="lab">Dates</div><div class="rule"></div>
-        <div class="eq">LMP: 15 June 2025</div>
-        <div class="eq m">+7 days −3 months +1 year</div>
-        <div class="eq">EDD: <b>22 March 2026</b></div>
-        <div class="eq">Admission 8 March:</div>
-        <div class="eq">266 ÷ 7 = <b>38 weeks</b></div>
-      </div>
-      <div class="col"><div class="lab">BMI and weight gain</div><div class="rule"></div>
-        <div class="eq">82 ÷ 1.58² = <b>32.8 kg/m²</b></div>
-        <div class="eq m">Obesity class I</div>
-        <div class="eq">Weight gain: 93 − 82 = <b>11 kg</b></div>
-        <div class="eq m">Above the report’s 5–9 kg range</div>
-      </div>
-      <div class="col"><div class="lab">Insulin dose</div><div class="rule"></div>
-        <div class="eq">89 kg × 0.8 = 71.2 ≈ <b>71 U/day</b></div>
-        <div class="eq">Morning: NPH 31 + regular 16</div>
-        <div class="eq">Evening: regular 12 before dinner + NPH 12 at bedtime</div>
-        <div class="eq m">Case-specific prescribed regimen</div>
-      </div>
-    </div>
-    <div class="foot"><div class="src">Murray et al. (2023); ACOG (2018). Individualize insulin to glucose pattern and orders.</div></div>
-  </section>
+      <!-- =================== PART 2 · Pathophysiology =================== -->
+      <section class="scene" data-scene="Why children">
+        <div class="kicker k-sec" data-step="1">2 · Anatomy and physiology</div>
+        <h2 data-step="1">Why a child's body <em>shapes this crisis</em></h2>
+        <table class="data md" style="width:1300px;margin-top:20px">
+          <thead data-step="1"><tr><th>Feature</th><th>Pediatric difference</th><th>What it means for F.S.</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td class="k">Bone marrow</td><td>Active red marrow fills long bones and vertebrae</td><td>Marrow ischemia → pain in <b>shins and lower back</b></td></tr>
+            <tr data-step="2"><td class="k">Spleen</td><td>Repeated infarction → functional asplenia, often before age 5</td><td>High risk of infection with encapsulated bacteria (e.g., <i>S. pneumoniae</i>)</td></tr>
+            <tr data-step="3"><td class="k">Kidneys</td><td>Sickling in the medulla → cannot concentrate urine (isosthenuria)</td><td>Loses water easily; dehydration triggers more sickling</td></tr>
+            <tr data-step="3"><td class="k">Body water</td><td>Higher fluid needs per kg, higher metabolic rate</td><td>2 days of poor intake were enough to start the crisis</td></tr>
+            <tr data-step="4"><td class="k">Fetal Hb (HbF)</td><td>Protective HbF falls after infancy</td><td>Crises become more frequent in the school years</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">Hockenberry et al., 2023 · Kavanagh et al., 2022</div>
+      </section>
 
-  <!-- ============ 7 · EMERGENCY & NEWBORN CALCULATIONS ============ -->
-  <section class="scene" id="s-calc2" style="--acc: var(--teal)">
-    <div class="head">
-      <div class="kicker">Part 2 · Assessment and response</div>
-      <h2 class="h2">Emergency and <span class="serif">newborn calculations</span></h2>
-    </div>
-    <div class="cols calc">
-      <div class="col"><div class="lab">Apgar and IV glucose</div><div class="rule"></div>
-        <div class="eq">Apgar: 2+1+1+1+1 = <b>6</b> at 1 min</div>
-        <div class="eq">2+2+2+2+1 = <b>9</b> at 5 min</div>
-        <div class="eq">D10W: 2 × 4.48 = 8.96 ≈ <b>9 mL</b> bolus</div>
-        <div class="eq">80 × 4.48 ÷ 24 = <b>14.9 mL/h</b></div>
-        <div class="eq">GIR: (10 × 80) ÷ 144 = <b>5.6</b> mg/kg/min</div>
-      </div>
-      <div class="col"><div class="lab">Blood loss and shock index</div><div class="rule"></div>
-        <div class="eq">QBL: (820 − 270) + 500 = <b>1050 mL</b></div>
-        <div class="eq">Shock index: 114/98 = <b class="red">1.16</b> in PPH</div>
-        <div class="eq">92/112 = <b>0.82</b> after treatment</div>
-        <div class="eq">MAP: (128 + 2×82)/3 = <b>97.3</b></div>
-        <div class="eq">During PPH: (98 + 2×60)/3 = <b class="red">72.7</b> mmHg</div>
-      </div>
-      <div class="col"><div class="lab">Fluid balance and meaning</div><div class="rule"></div>
-        <div class="eq">Intake: 1200 + 500 = <b>1700 mL</b></div>
-        <div class="eq">Urine: 640/8 = <b>80 mL/h</b></div>
-        <div class="eq">Balance: <b>+1060 mL</b></div>
-        <div class="eq m">(excludes hemorrhage)</div>
-        <div class="eq m">Falling shock index and adequate urine suggest improving perfusion.</div>
-      </div>
-    </div>
-    <div class="foot"><div class="src">Adamkin (2011); ACOG (2017); Le Bas et al. (2014). Apgar alone does not determine resuscitation actions.</div></div>
-  </section>
+      <section class="scene" data-scene="From gene to crisis">
+        <div class="kicker k-sec" data-step="1">2 · Etiology and pathogenesis</div>
+        <h2 data-step="1">From one gene <em>to a pain crisis</em></h2>
+        <div class="row" style="margin-top:24px">
+          <div class="col" style="flex:0 0 780px">
+            <div class="lbl" data-step="1" style="margin-bottom:10px">CAUSE</div>
+            <p class="lead" style="margin:0 0 30px" data-step="1">Both parents <b>HbAS</b> (first cousins) → F.S. inherited HbS from each: <b>HbSS</b></p>
+            <div class="lbl" data-step="2" style="margin-bottom:12px">TRIGGERS FOR F.S.</div>
+            <div data-step="2"><span class="chip red">Dehydration: heat + poor intake</span><span class="chip red">Viral URTI</span><span class="chip red">~5 missed hydroxyurea doses</span></div>
+            <div class="lbl" data-step="2" style="margin:6px 0 30px">Other known triggers: cold, hypoxia, acidosis, fever, physical or emotional stress</div>
+            <ul class="pts">
+              <li class="r" data-step="4">Marrow infarction releases inflammatory mediators → <b>severe pain</b></li>
+              <li data-step="4">Sickled cells live 10–20 days (normal 120) → <b>hemolytic anemia</b>, jaundice, high reticulocytes</li>
+            </ul>
+          </div>
+          <div class="col diagram">
+            <svg class="cycle" width="820" height="680" viewBox="0 0 820 680">
+              <circle class="ring" cx="410" cy="340" r="235" data-step="3"/>
+              <path class="arc draw" data-step="3" d="M 520 128 A 235 235 0 0 1 622 248"/>
+              <path class="arc draw" data-step="3" d="M 640 420 A 235 235 0 0 1 520 552"/>
+              <path class="arc draw" data-step="3" d="M 300 552 A 235 235 0 0 1 180 420"/>
+              <path class="arc draw" data-step="3" d="M 198 248 A 235 235 0 0 1 300 128"/>
+              <g data-step="3"><rect class="dot" x="250" y="62" width="320" height="86" rx="16"/><text x="410" y="98" text-anchor="middle">Low oxygen: HbS</text><text x="410" y="130" text-anchor="middle">polymerises</text></g>
+              <g data-step="3"><rect class="dot" x="510" y="290" width="300" height="100" rx="16"/><text x="660" y="332" text-anchor="middle">Rigid, sticky</text><text x="660" y="364" text-anchor="middle">sickled cells</text></g>
+              <g data-step="3"><rect class="dot" x="250" y="532" width="320" height="86" rx="16"/><text x="410" y="568" text-anchor="middle">Cells stick and</text><text x="410" y="600" text-anchor="middle">block small vessels</text></g>
+              <g data-step="3"><rect class="dot" x="10" y="290" width="300" height="100" rx="16"/><text x="160" y="332" text-anchor="middle">Local hypoxia</text><text x="160" y="364" text-anchor="middle">→ more sickling</text></g>
+              <text x="410" y="332" text-anchor="middle" data-step="3" style="font-family:'Instrument Serif';font-style:italic;font-size:44px;fill:#ffb3bd">vicious</text><text x="410" y="374" text-anchor="middle" data-step="3" style="font-family:'Instrument Serif';font-style:italic;font-size:44px;fill:#ffb3bd">cycle</text>
+            </svg>
+          </div>
+        </div>
+        <div class="src" data-step="1">Brandow &amp; Liem, 2022 · Kavanagh et al., 2022 · case file</div>
+      </section>
 
-  <!-- ============ 8 · PLAN: MATERNAL GLUCOSE ============ -->
-  <section class="scene plan" id="s-plan1" style="--acc: var(--rose)">
-    <div class="head">
-      <div class="kicker narrow">Part 3 · Assessment, diagnosis, planning, implementation, evaluation</div>
-      <h2 class="h2">Nursing plan: <span class="serif">maternal glucose</span></h2>
-    </div>
-    <svg class="loop"><path class="a1 draw" pathLength="1" d="M645 401 H689"/><path class="a2 draw" pathLength="1" d="M1227 401 H1271"/><path class="ret draw" pathLength="1" d="M1700 350 C1700 324 1680 318 1650 318 L590 318 C562 318 560 326 560 344"/><polygon class="head-arrow h1a" points="689,395 699,401 689,407"/><polygon class="head-arrow h2a" points="1271,395 1281,401 1271,407"/><polygon class="head-arrow h3a" points="554,344 560,354 566,344"/></svg>
-    <div class="cols">
-      <div class="col"><div class="lab">Diagnosis / goal</div><div class="rule"></div><ul>
-        <li class="plain">Risk for unstable blood glucose related to insulin resistance, inconsistent insulin use and fasting.</li>
-        <li class="plain"><b>Goal:</b> labor glucose within protocol range; no glucose &lt;70 mg/dL during 72 h postpartum.</li></ul></div>
-      <div class="col"><div class="lab">Interventions + rationale</div><div class="rule"></div><ul>
-        <li>Hourly glucose detects rapid changes.</li>
-        <li>IV insulin/dextrose per orders controls labor glucose.</li>
-        <li>Stop insulin after placental delivery per orders; monitor 24–72 h as resistance falls.</li>
-        <li>Keep fast glucose available and teach symptoms for early treatment.</li>
-        <li class="plain src">(ADA PPC, 2026b)</li></ul></div>
-      <div class="col"><div class="lab">Evaluation</div><div class="rule"></div>
-        <div class="kv"><span class="v num"><span data-to="84">84</span>–<span data-to="108">108</span></span><span class="k">mg/dL<br><i>labor</i></span></div>
-        <div class="kv"><span class="v num"><span data-to="86">86</span>–<span data-to="92">92</span></span><span class="k">mg/dL fasting<br><i>postpartum, off insulin</i></span></div>
-        <div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Reported goals met</div>
-      </div>
-    </div>
-  </section>
+      <section class="scene" data-scene="Textbook vs. F.S.">
+        <div class="kicker k-sec" data-step="1">2 · Clinical manifestations</div>
+        <h2 data-step="1">The textbook <em>vs. F.S.</em></h2>
+        <table class="data md" style="width:1660px;margin-top:16px">
+          <thead data-step="1"><tr><th style="width:34%">Textbook manifestation</th><th style="width:30%">Present in F.S.?</th><th>Why it happens</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td>Severe pain in bones, back, chest or abdomen</td><td><span class="hi">Yes</span>: both shins, lower back · FACES 8/10</td><td>Bone marrow ischemia and infarction</td></tr>
+            <tr data-step="2"><td>Low-grade fever</td><td><span class="hi">Yes</span>: 37.9 °C</td><td>Inflammation from infarction and the viral infection</td></tr>
+            <tr data-step="2"><td>Tachycardia</td><td><span class="hi">Yes</span>: HR 128/min</td><td>Pain, anemia and low circulating volume</td></tr>
+            <tr data-step="3"><td>Pallor, fatigue</td><td><span class="hi">Yes</span></td><td>Chronic hemolytic anemia (Hb 7.8 g/dL)</td></tr>
+            <tr data-step="3"><td>Scleral jaundice</td><td><span class="hi">Yes</span>: mild</td><td>Hemolysis raises unconjugated bilirubin</td></tr>
+            <tr data-step="3"><td>Swelling or warmth over bones</td><td>Mild tenderness, no swelling</td><td>Local inflammation; dactylitis mainly under age 3</td></tr>
+            <tr data-step="4"><td>Acute chest syndrome: chest pain, hypoxia, new infiltrate</td><td><span class="lo">No</span>: SpO₂ 97% RA, chest X-ray clear</td><td>Sickling in lung vessels; the complication to watch for</td></tr>
+            <tr data-step="4"><td>Splenomegaly</td><td><span class="lo">No</span>: spleen not palpable</td><td>Autosplenectomy by school age</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">Hockenberry et al., 2023 · Kavanagh et al., 2022 · case file</div>
+      </section>
 
-  <!-- ============ 9 · PLAN: BIRTH INJURY ============ -->
-  <section class="scene plan" id="s-plan2" style="--acc: var(--rose)">
-    <div class="head">
-      <div class="kicker narrow">Part 3 · Assessment, diagnosis, planning, implementation, evaluation</div>
-      <h2 class="h2">Nursing plan: <span class="serif">birth injury</span></h2>
-    </div>
-    <svg class="loop"><path class="a1 draw" pathLength="1" d="M645 401 H689"/><path class="a2 draw" pathLength="1" d="M1227 401 H1271"/><path class="ret draw" pathLength="1" d="M1700 350 C1700 324 1680 318 1650 318 L590 318 C562 318 560 326 560 344"/><polygon class="head-arrow h1a" points="689,395 699,401 689,407"/><polygon class="head-arrow h2a" points="1271,395 1281,401 1271,407"/><polygon class="head-arrow h3a" points="554,344 560,354 566,344"/></svg>
-    <div class="cols">
-      <div class="col"><div class="lab">Diagnosis / goal</div><div class="rule"></div><ul>
-        <li class="plain">Risk for injury related to macrosomia and polyhydramnios.</li>
-        <li class="plain"><b>Goal:</b> shoulders delivered with first-line maneuvers; no permanent injury.</li></ul></div>
-      <div class="col"><div class="lab">Team actions</div><div class="rule"></div><ul class="tight">
-        <li>Discuss risks and obtain consent.</li>
-        <li>Alert obstetric, anesthesia and neonatal teams to shorten response time.</li>
-        <li>Empty bladder before birth.</li>
-        <li>Call for help; time the event.</li>
-        <li><b>McRoberts</b> and <b>suprapubic pressure</b> relieve impaction.</li>
-        <li><b>No fundal pressure:</b> worsens impaction.</li>
-        <li>Document maneuvers and times.</li>
-        <li class="plain src">(ACOG, 2020)</li></ul></div>
-      <div class="col"><div class="lab">Evaluation</div><div class="rule"></div>
-        <div class="kv"><span class="v num" data-to="60">60</span><span class="k">seconds<br><i>to delivery</i></span></div>
-        <ul class="tight"><li>Second-degree tear repaired.</li><li>Both newborn arms move symmetrically.</li><li>Continue examination for birth injury.</li></ul>
-      </div>
-    </div>
-  </section>
+      <section class="scene" data-scene="Book-based schematic">
+        <div class="kicker k-sec" data-step="1">2 · Schematic diagram 1 of 2</div>
+        <h2 data-step="1">Book-based: <em>how SCD develops</em></h2>
+        <div class="illus tr" data-step="1">Schematic · from the literature</div>
+        <div class="flow" id="flow-book"></div>
+        <div class="src" data-step="5">Brandow &amp; Liem, 2022 · Kavanagh et al., 2022 · Hockenberry et al., 2023</div>
+      </section>
 
-  <!-- ============ 10 · PLAN: FLUID VOLUME DEFICIT ============ -->
-  <section class="scene plan" id="s-plan3" style="--acc: var(--rose)">
-    <div class="head">
-      <div class="kicker narrow">Part 3 · Assessment, diagnosis, planning, implementation, evaluation</div>
-      <h2 class="h2">Nursing plan: <span class="serif">fluid volume deficit</span></h2>
-    </div>
-    <svg class="loop"><path class="a1 draw" pathLength="1" d="M645 401 H689"/><path class="a2 draw" pathLength="1" d="M1227 401 H1271"/><path class="ret draw" pathLength="1" d="M1700 350 C1700 324 1680 318 1650 318 L590 318 C562 318 560 326 560 344"/><polygon class="head-arrow h1a" points="689,395 699,401 689,407"/><polygon class="head-arrow h2a" points="1271,395 1281,401 1271,407"/><polygon class="head-arrow h3a" points="554,344 560,354 566,344"/></svg>
-    <div class="cols">
-      <div class="col"><div class="lab">Actual diagnosis</div><div class="rule"></div>
-        <ul><li class="plain">Deficient fluid volume from uterine atony, evidenced by:</li></ul>
-        <div class="metrics"><div class="metric"><div class="v red"><span data-to="1050">1050</span></div><div class="k">QBL mL</div></div><div class="metric"><div class="v red"><span data-to="114">114</span></div><div class="k">HR</div></div><div class="metric"><div class="v red">98/60</div><div class="k">BP</div></div><div class="metric"><div class="v red"><span data-to="1.16" data-dec="2">1.16</span></div><div class="k">Shock index</div></div></div>
-        <ul><li class="plain"><b>Within 1 h:</b> firm fundus; HR &lt;100; SBP ≥100; SI ≤0.9; urine ≥30 mL/h.</li></ul>
-      </div>
-      <div class="col"><div class="lab">Immediate interventions</div><div class="rule"></div><ul class="tight">
-        <li>Massage fundus and empty bladder to improve uterine contraction.</li>
-        <li>Activate PPH protocol; oxytocin and IV crystalloid per orders restore tone and volume.</li>
-        <li>Weigh blood loss and check vital signs every 15 min to detect ongoing loss.</li>
-        <li>CBC/crossmatch prepares further treatment.</li>
-        <li>Hourly urine assesses renal perfusion.</li>
-        <li class="plain src">(ACOG, 2017)</li></ul></div>
-      <div class="col"><div class="lab">Evaluation</div><div class="rule"></div>
-        <svg class="gauge" viewBox="0 0 520 120" width="520" height="120">
-          <path class="track" d="M10 60 H510"/>
-          <path class="good" d="M10 60 H232"/>
-          <g class="tk"><path d="M10 50 V70"/><path d="M232 46 V74"/><path d="M510 50 V70"/></g>
-          <text class="tl" x="10" y="100">0.5</text><text class="tl goal" x="232" y="100">goal ≤0.9</text><text class="tl" x="510" y="100">1.4</text>
-          <g class="marker"><circle cx="0" cy="60" r="13"/><text class="mv" x="0" y="34">1.16</text></g>
-        </svg>
-        <div class="metrics"><div class="metric"><div class="v">Firm</div><div class="k">Fundus</div></div><div class="metric"><div class="v">92</div><div class="k">HR</div></div><div class="metric"><div class="v">112/70</div><div class="k">BP</div></div><div class="metric"><div class="v">80</div><div class="k">Urine mL/h</div></div></div>
-        <div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Goals met</div>
-      </div>
-    </div>
-  </section>
+      <section class="scene" data-scene="Patient-based schematic">
+        <div class="kicker k-sec" data-step="1">2 · Schematic diagram 2 of 2</div>
+        <h2 data-step="1">Patient-based: <em>F.S. only</em></h2>
+        <div class="illus tr" data-step="1">Schematic · this child's data only</div>
+        <div class="flow" id="flow-pt"></div>
+        <div class="src" data-step="1">Source: group case study file (de-identified).</div>
+      </section>
 
-  <!-- ============ 11 · PLAN: NEWBORN GLUCOSE ============ -->
-  <section class="scene plan" id="s-plan4" style="--acc: var(--rose)">
-    <div class="head">
-      <div class="kicker narrow">Part 3 · Assessment, diagnosis, planning, implementation, evaluation</div>
-      <h2 class="h2">Nursing plan: <span class="serif">newborn glucose</span></h2>
-    </div>
-    <svg class="loop"><path class="a1 draw" pathLength="1" d="M645 401 H689"/><path class="a2 draw" pathLength="1" d="M1227 401 H1271"/><path class="ret draw" pathLength="1" d="M1700 350 C1700 324 1680 318 1650 318 L590 318 C562 318 560 326 560 344"/><polygon class="head-arrow h1a" points="689,395 699,401 689,407"/><polygon class="head-arrow h2a" points="1271,395 1281,401 1271,407"/><polygon class="head-arrow h3a" points="554,344 560,354 566,344"/></svg>
-    <div class="cols">
-      <div class="col"><div class="lab">Diagnosis / goals</div><div class="rule"></div><ul>
-        <li class="plain">Risk for unstable glucose + actual symptomatic hypoglycemia.</li>
-        <li>Prefeed ≥45 mg/dL</li><li>No jitteriness</li><li>IV off within 24 h</li></ul></div>
-      <div class="col"><div class="lab">Interventions</div><div class="rule"></div><ul class="tight">
-        <li>Warmth reduces glucose consumption.</li>
-        <li>Breastfeed within 1 h, then every 2–3 h to supply glucose.</li>
-        <li>Check glucose 30 min after first feed, then prefeed for ≥12 h.</li>
-        <li>For symptomatic episode: ordered D10W bolus 9 mL, then 14.9 mL/h; recheck in 30 min.</li>
-        <li>Assess IV site, Moro symmetry and clavicles.</li>
-        <li class="plain src">(Adamkin, 2011)</li></ul></div>
-      <div class="col"><div class="lab">Evaluation</div><div class="rule"></div>
-        <div class="kv"><span class="v num" data-to="52">52</span><span class="k">mg/dL<br><i>after bolus</i></span></div>
-        <div class="kv"><span class="v num"><span data-to="48">48</span>–<span data-to="60">60</span></span><span class="k">mg/dL<br><i>prefeed</i></span></div>
-        <ul class="tight"><li>IV discontinued at 24 h</li><li>Jitteriness resolved; Moro symmetric</li></ul>
-      </div>
-    </div>
-  </section>
+      <!-- =================== PART 3 · History and family =================== -->
+      <section class="scene" data-scene="Chief complaint and HPI">
+        <div class="kicker k-sec" data-step="1">3 · Pediatric health history</div>
+        <h2 data-step="1">In their <em>own words</em></h2>
+        <div class="lbl" data-step="1" style="margin:-8px 0 26px">Historian: mother, 32, primary caregiver · reliable, matches the record · F.S. also described his pain</div>
+        <div class="row">
+          <div class="col" style="flex:0 0 640px">
+            <p class="quote" data-step="2">“His legs and back hurt so much he can't stand, and he has barely been drinking for two days.”</p>
+            <span class="lbl" data-step="2">CHIEF COMPLAINT · Mother</span>
+            <p class="quote" data-step="2">“My legs hurt like someone is hitting them.”</p>
+            <span class="lbl" data-step="2">F.S.</span>
+          </div>
+          <div class="col">
+            <table class="data sm" style="width:100%">
+              <thead data-step="3"><tr><th style="width:150px">PQRST</th><th>History of present illness</th></tr></thead>
+              <tbody>
+                <tr data-step="3"><td class="k">Onset</td><td>2 days of runny nose, sore throat, less fluid in hot weather; pain began early on the morning of admission</td></tr>
+                <tr data-step="3"><td class="k">P</td><td>Worse with movement and touch; eased a little by lying still and warm compresses</td></tr>
+                <tr data-step="3"><td class="k">Q</td><td>Deep, throbbing, “hitting” pain</td></tr>
+                <tr data-step="4"><td class="k">R</td><td>Both shins and lower back; no chest or abdominal pain</td></tr>
+                <tr data-step="4"><td class="k">S</td><td><span class="hi">8/10</span> Wong-Baker FACES at home and on arrival</td></tr>
+                <tr data-step="4"><td class="k">T</td><td>Constant for about 10 hours before arrival</td></tr>
+                <tr data-step="5"><td class="k">Home care</td><td>Paracetamol 250 mg PO once and extra fluids: little relief</td></tr>
+                <tr data-step="5"><td class="k">Negatives</td><td>No chest pain, cough, breathing difficulty, headache, weakness, abdominal swelling, vomiting or diarrhea</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="src" data-step="1">Source: group case study file (de-identified).</div>
+      </section>
 
-  <!-- ============ 12 · CULTURAL CARE ============ -->
-  <section class="scene" id="s-culture" style="--acc: var(--gold)">
-    <div class="head">
-      <div class="kicker">Part 3 · Saudi family context</div>
-      <h2 class="h2">Culturally <span class="serif">sensitive care</span></h2>
-    </div>
-    <div class="cols">
-      <div class="col"><div class="lab">Consent and privacy</div><div class="rule"></div><ul>
-        <li>As male nursing students, introduce ourselves and ask permission.</li>
-        <li>Use draping and private spaces.</li>
-        <li>Offer a female colleague for intimate care.</li>
-        <li>Respect the mother’s informed choices.</li></ul></div>
-      <div class="col"><div class="lab">Family and communication</div><div class="rule"></div><ul>
-        <li>Use clear Arabic and teach-back.</li>
-        <li>Include husband and family cook with the patient’s consent.</li>
-        <li>Address guilt and insulin fears without blame.</li>
-        <li>Adapt meals to the household.</li></ul></div>
-      <div class="col"><div class="lab">Faith and care</div><div class="rule"></div><ul>
-        <li>Discuss fasting risk in insulin-treated pregnancy.</li>
-        <li>Offer a religious counselor if requested.</li>
-        <li>Accommodate adhan and safe rituals.</li>
-        <li><b>Never delay feeding or glucose treatment.</b></li></ul></div>
-    </div>
-    <div class="foot"><div class="src">Hassanein et al. (2022); ADA PPC (2026b).</div></div>
-  </section>
+      <section class="scene" data-scene="Past health history">
+        <div class="kicker k-sec" data-step="1">3 · Pediatric health history</div>
+        <h2 data-step="1">Past health, <em>feeding and development</em></h2>
+        <table class="data md" style="width:1660px;margin-top:16px">
+          <thead data-step="1"><tr><th style="width:300px">Area</th><th>F.S.</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td class="k">Birth</td><td>Uncomplicated pregnancy (folic acid, iron) · term 39 weeks, SVD · 3.1 kg · Apgar 8 and 9 · no NICU · HbSS on newborn screening, confirmed by electrophoresis</td></tr>
+            <tr data-step="2"><td class="k">Past illness</td><td>Dactylitis at 14 months (3-day admission) · VOC admissions at ages 4 and 5 · no acute chest syndrome, stroke or surgery</td></tr>
+            <tr data-step="3"><td class="k">Allergies</td><td>No known drug, food or environmental allergies</td></tr>
+            <tr data-step="3"><td class="k">Home medicines</td><td>Folic acid 1 mg daily (good adherence) · <span class="hi">hydroxyurea 360 mg daily: ~5 doses missed in 2 weeks</span> (refuses the taste) · penicillin stopped at 5 (hematology)</td></tr>
+            <tr data-step="4" class="flag"><td class="k">Immunization</td><td>Saudi MOH National Immunization Schedule <b>complete for age</b>, incl. school-entry boosters · PCV13 complete · meningococcal conjugate given · <span class="hi">PPSV23 booster due · seasonal influenza not yet received</span></td></tr>
+            <tr data-step="5"><td class="k">Feeding</td><td>Family diet (rice, chicken, bread, dates) · fair appetite · 3–4 cups of fluid a day, mostly juice · <span class="hi">intake halved for 2 days</span></td></tr>
+            <tr data-step="5"><td class="k">Development</td><td>Milestones on time: sat 7 mo · walked 13 mo · first words 12 mo · toilet trained by 3 y · grade 1, average · 6 school days missed this term</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">Source: group case study file · Saudi MOH National Immunization Schedule</div>
+      </section>
 
-  <!-- ============ 13 · PHARMACOLOGY ============ -->
-  <section class="scene" id="s-pharm" style="--acc: var(--teal)">
-    <div class="head">
-      <div class="kicker">Part 4 · Pharmacology</div>
-      <h2 class="h2">Key medicines and <span class="serif">nursing safety</span></h2>
-    </div>
-    <div class="cols small drug">
-      <div class="col"><div class="lab">Insulin</div><div class="rule"></div><ul>
-        <li><b>Action:</b> lowers blood glucose.</li>
-        <li><b>Case:</b> 71 U/day SC split; IV regular insulin in labor per protocol.</li>
-        <li>Double-check, clear before cloudy, regular 30 min before meals.</li>
-        <li><b>Risks:</b> hypoglycemia, lipohypertrophy.</li>
-        <li><b>Rescue:</b> 15 g carbohydrate if able to swallow; prescribed glucagon 1 mg IM/SC or IV dextrose if unable.</li></ul></div>
-      <div class="col"><div class="lab">Oxytocin</div><div class="rule"></div><ul>
-        <li><b>Action:</b> contracts uterus.</li>
-        <li><b>Induction:</b> low-dose IV per protocol. <b>PPH:</b> 10 U IM or ordered IV infusion.</li>
-        <li>Use pump; no rapid IV push.</li>
-        <li>Monitor contractions, FHR, fundal tone and bleeding.</li>
-        <li><b>Risks:</b> tachysystole, hypotension, water intoxication.</li>
-        <li>No antidote: stop infusion and escalate adverse response.</li></ul></div>
-      <div class="col"><div class="lab">Neonatal D10W</div><div class="rule"></div><ul>
-        <li><b>Action:</b> supplies glucose.</li>
-        <li><b>Case:</b> ≈9 mL IV bolus, then 14.9 mL/h; GIR 5.6.</li>
-        <li>Pump; glucose recheck after 30 min; inspect IV site.</li>
-        <li>Wean gradually.</li>
-        <li><b>Risks:</b> hyperglycemia and rebound hypoglycemia.</li>
-        <li>No specific antidote.</li></ul></div>
-    </div>
-    <div class="foot"><div class="src">ADA PPC (2026b); ACOG (2017); Adamkin (2011). Case doses require prescribed institutional protocols.</div></div>
-  </section>
+      <section class="scene" data-scene="Family and genogram">
+        <div class="kicker k-sec" data-step="1">3 · Family assessment</div>
+        <h2 data-step="1">Three generations, <em>one gene</em></h2>
+        <div class="row" style="margin-top:6px">
+          <div class="col diagram" style="flex:0 0 930px">
+            <svg class="geno" width="930" height="720" viewBox="0 0 930 720">
+              <!-- Generation I -->
+              <g data-step="1">
+                <text x="0" y="70">I</text>
+                <rect class="sh" x="90" y="40" width="56" height="56"/><text class="nm" x="118" y="128" text-anchor="middle">PGF</text><text x="118" y="76" text-anchor="middle">?</text>
+                <circle class="sh" cx="258" cy="68" r="28"/><text class="nm" x="258" y="128" text-anchor="middle">PGM</text><text x="258" y="152" text-anchor="middle">T2DM</text><text x="258" y="76" text-anchor="middle">?</text>
+                <path class="ln" d="M146 68 H230"/>
+                <rect class="sh" x="520" y="40" width="56" height="56"/><text class="nm" x="548" y="128" text-anchor="middle">MGF</text><text x="548" y="76" text-anchor="middle">?</text>
+                <circle class="sh" cx="688" cy="68" r="28"/><text class="nm" x="688" y="128" text-anchor="middle">MGM</text><text x="688" y="76" text-anchor="middle">?</text>
+                <path class="ln" d="M576 68 H660"/>
+              </g>
+              <!-- Generation II -->
+              <g data-step="2">
+                <text x="0" y="300">II</text>
+                <path class="ln" d="M188 68 V200 H268 V262"/>
+                <path class="ln" d="M618 68 V200 H478 V262"/>
+                <path class="ln" d="M618 200 H788 V262"/>
+                <rect class="sh" x="240" y="262" width="56" height="56"/><path class="car" d="M268 264 H294 V316 H268 Z"/>
+                <text class="nm" x="200" y="352" text-anchor="middle">Father 38</text><text x="200" y="378" text-anchor="middle">teacher · HbAS</text>
+                <circle class="sh" cx="478" cy="290" r="28"/><path class="car" d="M478 263 A27 27 0 0 1 478 317 Z"/>
+                <text class="nm" x="520" y="352" text-anchor="middle">Mother 32</text><text x="520" y="378" text-anchor="middle">homemaker · HbAS</text>
+                <path class="ln" d="M296 284 H450 M296 296 H450"/>
+                <text x="373" y="252" text-anchor="middle" style="font-size:24px;fill:#ffb3bd">first cousins</text>
+                <rect class="sh aff" x="760" y="262" width="56" height="56"/>
+                <text class="nm" x="788" y="352" text-anchor="middle">Uncle</text><text x="788" y="378" text-anchor="middle">maternal · HbSS</text>
+              </g>
+              <!-- Generation III -->
+              <g data-step="3">
+                <text x="0" y="560">III</text>
+                <path class="ln" d="M373 290 V450 M150 450 H600 M150 450 V502 M373 450 V502 M600 450 V502"/>
+                <circle class="sh" cx="150" cy="530" r="28"/><path class="car" d="M150 503 A27 27 0 0 1 150 557 Z"/>
+                <text class="nm" x="150" y="594" text-anchor="middle">Sister 9</text><text x="150" y="620" text-anchor="middle">HbAS</text>
+                <rect class="sh aff" x="345" y="502" width="56" height="56"/>
+                <path d="M286 560 L330 538" stroke="#8ec5ff" stroke-width="4"/><path d="M340 533 L322 534 L328 546 Z" fill="#8ec5ff"/>
+                <text class="nm" x="373" y="594" text-anchor="middle" style="fill:#ffb3bd">F.S. 6</text><text x="373" y="620" text-anchor="middle">HbSS · index</text>
+                <rect class="sh" x="572" y="502" width="56" height="56"/>
+                <text class="nm" x="600" y="594" text-anchor="middle">Brother 3</text><text x="600" y="620" text-anchor="middle">HbAA</text>
+              </g>
+              <g data-step="4">
+                <rect class="sh aff" x="0" y="668" width="26" height="26"/><text x="36" y="690">HbSS</text>
+                <rect class="sh" x="120" y="668" width="26" height="26"/><path class="car" d="M133 669 H145 V693 H133 Z"/><text x="156" y="690">HbAS carrier</text>
+                <rect class="sh" x="355" y="668" width="26" height="26"/><text x="391" y="690">HbAA</text>
+                <text x="475" y="690">? not tested</text>
+                <path class="ln" d="M672 676 H706 M672 686 H706"/><text x="716" y="690">consanguinity</text>
+              </g>
+            </svg>
+          </div>
+          <div class="col">
+            <table class="data sm" style="width:100%">
+              <thead data-step="4"><tr><th style="width:170px">Area</th><th>Family</th></tr></thead>
+              <tbody>
+                <tr data-step="4"><td class="k">Structure</td><td>Nuclear family, house in Buraidah · father visits each evening · mother main caregiver</td></tr>
+                <tr data-step="4"><td class="k">Support</td><td>Maternal grandmother cares for the siblings</td></tr>
+                <tr data-step="5"><td class="k">Coping</td><td>Mother tired, tearful, <span class="hi">feels guilty</span> about missed doses · father calm, supportive</td></tr>
+                <tr data-step="5"><td class="k">Learning needs</td><td>Unsure of emergency signs, how much he should drink, how to give hydroxyurea</td></tr>
+                <tr data-step="5"><td class="k">Culture</td><td>Muslim family · Quran recitation · honey and black seed (no interaction) · prefers a male nurse for intimate care · information in Arabic</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="src" data-step="1">Source: group case study file · PGF/PGM/MGF/MGM = paternal/maternal grandfather/grandmother</div>
+      </section>
 
-  <!-- ============ 14 · NUTRITION & FAMILY TEACHING ============ -->
-  <section class="scene" id="s-teach" style="--acc: var(--teal)">
-    <div class="head">
-      <div class="kicker">Part 4 · What, how and evaluation</div>
-      <h2 class="h2">Nutrition and <span class="serif">family teaching</span></h2>
-    </div>
-    <div class="cols small">
-      <div class="col"><div class="lab">Food and activity</div><div class="rule"></div><ul>
-        <li><b>Dietitian:</b> ≥175 g carbohydrate, 71 g protein and 28 g fiber/day.</li>
-        <li>3 meals + 2–3 snacks, including bedtime.</li>
-        <li>Smaller rice portions, vegetables, lean protein; avoid sweet drinks.</li>
-        <li>Moderate activity: ≥150 min/week if appropriate.</li>
-        <li>Family demonstrates a one-day menu.</li></ul></div>
-      <div class="col"><div class="lab">Practical skills</div><div class="rule"></div><ul>
-        <li>Demonstrate meter, Arabic log and insulin injection/storage.</li>
-        <li><b>Targets:</b> fasting &lt;95; 1-hour &lt;140 mg/dL.</li>
-        <li>Teach rule of 15 and glucagon.</li>
-        <li>Evaluate with return demonstration and teach-back.</li>
-        <li>Parents explain feeding schedule and 3 hypoglycemia signs.</li></ul></div>
-      <div class="col"><div class="lab">Follow-up</div><div class="rule"></div><ul>
-        <li>75-g OGTT at <b>4–12 weeks</b> postpartum.</li>
-        <li>Screen for diabetes every <b>1–3 years</b>.</li>
-        <li>Book the appointment before discharge.</li>
-        <li>Teach-back confirms understanding.</li>
-        <li>Support breastfeeding and gradual postpartum weight loss.</li></ul></div>
-    </div>
-    <div class="foot"><div class="src">ADA PPC (2026b); Hassanein et al. (2022). Include the family only with the patient’s consent.</div></div>
-  </section>
+      <!-- =================== PART 4 · Physical, growth, development =================== -->
+      <section class="scene" data-scene="Physical assessment">
+        <div class="kicker k-sec" data-step="1">4 · Physical assessment · day 2, 08:00</div>
+        <h2 data-step="1">Vital signs <em>and head-to-toe</em></h2>
+        <div class="row" style="gap:30px;margin-top:4px">
+          <table class="data sm" style="width:860px">
+            <thead data-step="1"><tr><th>Sign</th><th>F.S.</th><th>Normal 6 y</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr data-step="2"><td class="k">Temp (oral)</td><td class="v hi">37.9 °C</td><td>36.5–37.5</td><td>Low-grade fever; below the 38.5 °C SCD culture threshold</td></tr>
+              <tr data-step="2"><td class="k">HR (apical)</td><td class="v hi">128/min</td><td>70–120</td><td>Tachycardia: pain, anemia, low volume</td></tr>
+              <tr data-step="2"><td class="k">RR (1 min)</td><td class="v hi">26/min</td><td>18–25</td><td>Slightly high; shallow breaths from back pain</td></tr>
+              <tr data-step="3"><td class="k">BP (child cuff)</td><td class="v">104/64</td><td>~95–110 / 55–70</td><td>Normal</td></tr>
+              <tr data-step="3"><td class="k">SpO₂</td><td class="v">97% RA</td><td>≥ 95%</td><td>Normal; no oxygen needed</td></tr>
+              <tr data-step="3"><td class="k">Pain</td><td class="v hi">8 → 6/10</td><td>0/10</td><td>Wong-Baker FACES (from ~3 y): severe, improving</td></tr>
+            </tbody>
+          </table>
+          <table class="data sm" style="width:770px">
+            <thead data-step="4"><tr><th>System</th><th>Finding</th></tr></thead>
+            <tbody>
+              <tr data-step="4"><td class="k">General</td><td>Alert, lying still, guarding both legs, pale, clings to mother</td></tr>
+              <tr data-step="4"><td class="k">Hydration</td><td>Dry lips and mucosa · CRT 2 s · UO <span class="hi">0.9</span> → 1.4 mL/kg/h (≥ 1)</td></tr>
+              <tr data-step="4"><td class="k">Chest · heart</td><td>Clear breath sounds, no crackles · soft flow murmur (anemia)</td></tr>
+              <tr data-step="5"><td class="k">Abdomen</td><td>Soft · liver 1 cm · <b>spleen not palpable</b></td></tr>
+              <tr data-step="5"><td class="k">Musculoskeletal</td><td>Tender both tibiae and lumbar spine · no swelling · won't bear weight</td></tr>
+              <tr data-step="5"><td class="k">Neuro · skin · GU</td><td>GCS 15, no facial droop · mild scleral jaundice · IV left hand clean · no priapism</td></tr>
+              <tr data-step="5"><td class="k">24 h balance</td><td>In 1,792 mL (IV 1,392 + oral 400) · urine out 520 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="src" data-step="1">Norms: Hockenberry et al., 2023 · data: group case study file</div>
+      </section>
 
-  <!-- ============ 15 · PROFESSIONAL VALUES ============ -->
-  <section class="scene" id="s-values" style="--acc: var(--gold)">
-    <div class="head">
-      <div class="kicker">Part 5 · Professional values</div>
-      <h2 class="h2">Reflection, outcomes <span class="serif">and learning</span></h2>
-    </div>
-    <div class="cols small">
-      <div class="col"><div class="lab">Accountability and evidence</div><div class="rule"></div><ul>
-        <li>Independent insulin checks and time-linked glucose records.</li>
-        <li>Quantify blood loss; record dystocia maneuvers and times.</li>
-        <li>Distinguish poor glucose control from fetal size alone when discussing early delivery.</li></ul></div>
-      <div class="col"><div class="lab">Teamwork and development</div><div class="rule"></div><ul>
-        <li>Obstetrics, diabetes team, dietitian, anesthesia and neonatology.</li>
-        <li>Use SBAR and closed-loop communication.</li>
-        <li>Plan shoulder dystocia / PPH simulations and NRP training before internship.</li>
-        <li>Provide respectful care as male nurses.</li></ul></div>
-      <div class="col"><div class="lab">Reported outcomes</div><div class="rule"></div><ul>
-        <li><b>Maternal glucose:</b> 84–108 in labor; 86–92 fasting postpartum.</li>
-        <li><b>PPH:</b> firm fundus, HR 92, BP 112/70, SI 0.82.</li>
-        <li><b>Newborn:</b> glucose 48–60 before feeds; IV stopped by 24 h.</li>
-        <li>Postpartum prevention remains essential.</li></ul></div>
-    </div>
-  </section>
+      <section class="scene" data-scene="Growth">
+        <div class="kicker k-sec" data-step="1">4 · Growth · WHO 2007 reference, boys 5–19 years</div>
+        <h2 data-step="1">Growing on his own line, <em>below the median</em></h2>
+        <div class="gcharts" id="gcharts"></div>
+        <p class="lead" style="margin:18px 0 0;max-width:1660px" data-step="4">Proportionate growth below the median, a pattern common in children with SCD.</p>
+        <div class="src" data-step="1">World Health Organization, 2007 growth reference (percentile tables) · plotted at 6 y 0 m</div>
+      </section>
 
-  <!-- ============ 16 · MAMA JOURNEY ============ -->
-  <section class="scene" id="s-mama" style="--acc: var(--rose)">
-    <div class="mama-head">
-      <div class="kicker">Mama Journey · website</div>
-      <h1 class="h1">Mama <span class="serif">Journey</span></h1>
-      <div class="ar" lang="ar" dir="rtl">رحلة الأم</div>
-      <div class="scan">Scan the code to try the website</div>
-      <div class="scan ar2" lang="ar" dir="rtl">امسح الرمز وجرّب الموقع</div>
-      <div class="url">abdullah9867maker.github.io/mamajourney</div>
-    </div>
-    <div class="qrcard"><img src="assets/images/mama-qr.png" alt="QR code for the Mama Journey website"></div>
-  </section>
+      <section class="scene" data-scene="Development">
+        <div class="kicker k-sec" data-step="1">4 · Developmental assessment</div>
+        <h2 data-step="1">A school-age boy <em>in a hospital bed</em></h2>
+        <table class="data lg" style="width:1660px;margin-top:14px">
+          <thead data-step="1"><tr><th style="width:250px">Lens</th><th style="width:640px">What we found</th><th>Our nursing approach</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td class="k">CDC 5–6 y</td><td>Hops on one foot, draws a person, full sentences, counts to 10, follows game rules: <span class="ok">all achieved</span>, limited now by pain</td><td>Plan play and activity within pain limits</td></tr>
+            <tr data-step="3"><td class="k">Erikson</td><td>Initiative vs. guilt → <b>industry vs. inferiority</b>; worries about missing school and friends</td><td>Small choices (which arm for BP, which drink) · praise cooperation · keep a link to school</td></tr>
+            <tr data-step="4"><td class="k">Piaget</td><td><b>Preoperational</b> (2–7 y): magical thinking; may see illness as punishment</td><td>Simple, concrete words · medical play with a doll before procedures · "the pain is not your fault"</td></tr>
+            <tr data-step="5"><td class="k">Hospital response</td><td>Fear of needles (cries when the IV is touched) · mild regression (wants to be fed) · sleeps with the light on</td><td>Mother present for procedures · topical anesthetic · drawing and tablet games</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">Hockenberry et al., 2023 · CDC milestone checklist (5–6 years) as recorded in the case file</div>
+      </section>
 
-  <!-- ============ 17 · REFERENCES ============ -->
-  <section class="scene" id="s-refs" style="--acc: var(--rose)">
-    <div class="head">
-      <div class="kicker">Sources from the report · APA 7</div>
-      <h2 class="h2">References</h2><span class="serif pg">(1/3)</span>
-    </div>
-    <ol class="refs r1">
-      <li>Adamkin, D. H., &amp; Committee on Fetus and Newborn. (2011). Postnatal glucose homeostasis in late-preterm and term infants. <i>Pediatrics, 127</i>(3), 575–579. https://doi.org/10.1542/peds.2010-3851</li>
-      <li>Al-Rifai, R. H., Abdo, N. M., Paulo, M. S., Saha, S., &amp; Ahmed, L. A. (2021). Prevalence of gestational diabetes mellitus in the Middle East and North Africa, 2000–2019: A systematic review, meta-analysis, and meta-regression. <i>Frontiers in Endocrinology, 12</i>, Article 668447. https://doi.org/10.3389/fendo.2021.668447</li>
-      <li>American College of Obstetricians and Gynecologists. (2017). Practice Bulletin No. 183: Postpartum hemorrhage. <i>Obstetrics &amp; Gynecology, 130</i>(4), e168–e186. https://doi.org/10.1097/AOG.0000000000002351</li>
-      <li>American College of Obstetricians and Gynecologists. (2018). ACOG Practice Bulletin No. 190: Gestational diabetes mellitus. <i>Obstetrics &amp; Gynecology, 131</i>(2), e49–e64. https://doi.org/10.1097/AOG.0000000000002501</li>
-    </ol>
-    <ol class="refs r2">
-      <li>American College of Obstetricians and Gynecologists. (2020). Macrosomia: ACOG Practice Bulletin, Number 216. <i>Obstetrics &amp; Gynecology, 135</i>(1), e18–e35. https://doi.org/10.1097/AOG.0000000000003606</li>
-      <li>American Diabetes Association Professional Practice Committee for Diabetes. (2026a). 2. Diagnosis and classification of diabetes: Standards of Care in Diabetes—2026. <i>Diabetes Care, 49</i>(Suppl. 1), S27–S49. https://doi.org/10.2337/dc26-S002</li>
-      <li>American Diabetes Association Professional Practice Committee for Diabetes. (2026b). 15. Management of diabetes in pregnancy: Standards of Care in Diabetes—2026. <i>Diabetes Care, 49</i>(Suppl. 1), S321–S338. https://doi.org/10.2337/dc26-S015</li>
-      <li>Hassanein, M., Afandi, B., Ahmedani, M. Y., Alamoudi, R. M., Alawadi, F., Bajaj, H. S., Basit, A., Bennakhi, A., El Sayed, A. A., Hamdy, O., Hanif, W., Jabbar, A., Kleinebreil, L., Lessan, N., Shaltout, I., Wan Bebakar, W. M., Abdelgadir, E., Abdo, S., Al Ozairi, E., . . . Binte Zainudin, S. (2022). Diabetes and Ramadan: Practical guidelines 2021. <i>Diabetes Research and Clinical Practice, 185</i>, Article 109185. https://doi.org/10.1016/j.diabres.2021.109185</li>
-    </ol>
-    <ol class="refs r3">
-      <li>Le Bas, A., Chandraharan, E., Addei, A., &amp; Arulkumaran, S. (2014). Use of the “obstetric shock index” as an adjunct in identifying significant blood loss in patients with massive postpartum hemorrhage. <i>International Journal of Gynecology &amp; Obstetrics, 124</i>(3), 253–255. https://doi.org/10.1016/j.ijgo.2013.08.020</li>
-      <li>Metzger, B. E., Lowe, L. P., Dyer, A. R., Trimble, E. R., Chaovarindr, U., Coustan, D. R., Hadden, D. R., McCance, D. R., Hod, M., McIntyre, H. D., Oats, J. J., Persson, B., Rogers, M. S., &amp; Sacks, D. A. (2008). Hyperglycemia and adverse pregnancy outcomes. <i>The New England Journal of Medicine, 358</i>(19), 1991–2002. https://doi.org/10.1056/NEJMoa0707943</li>
-      <li>Murray, S. S., McKinney, E. S., Holub, K. S., Jones, R., &amp; Scheffer, K. L. (2023). <i>Foundations of maternal-newborn and women’s health nursing</i> (8th ed.). Elsevier.</li>
-      <li>Wahabi, H., Fayed, A., Aleyeidi, N., &amp; Esmaeil, S. (2024). Epidemiology of macrosomia in Saudi Arabia: An analysis of 12,045 pregnancies from the Riyadh Mother and Baby Multicenter Cohort Study (RAHMA) database. <i>Healthcare, 12</i>(24), Article 2514. https://doi.org/10.3390/healthcare12242514</li>
-      <li>Wahabi, H., Fayed, A., Esmaeil, S., Mamdouh, H., &amp; Kotb, R. (2017). Prevalence and complications of pregestational and gestational diabetes in Saudi women: Analysis from Riyadh Mother and Baby Cohort Study (RAHMA). <i>BioMed Research International, 2017</i>, Article 6878263. https://doi.org/10.1155/2017/6878263</li>
-    </ol>
-  </section>
+      <!-- =================== PART 5 · Labs and medications =================== -->
+      <section class="scene" data-scene="Laboratory findings">
+        <div class="kicker k-sec" data-step="1">5 · Laboratory and diagnostic data · day 1</div>
+        <h2 data-step="1">What the blood <em>tells us</em></h2>
+        <table class="data sm" style="width:1660px;margin-top:10px">
+          <thead data-step="1"><tr><th>Test</th><th>F.S.</th><th>Pediatric reference</th><th>Interpretation</th><th>Nursing implication</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td class="k">Hemoglobin</td><td class="v lo">▼ <span data-count="7.8" data-dec="1">0</span> g/dL</td><td>11.5–14.5 (baseline 8.5)</td><td>Chronic hemolytic anemia, below baseline</td><td>Watch pallor, fatigue, HR · transfuse if ≥ 2 g/dL below baseline</td></tr>
+            <tr data-step="2"><td class="k">Reticulocytes</td><td class="v hi">▲ <span data-count="9">0</span>%</td><td>0.5–2.5%</td><td>Marrow replacing destroyed cells</td><td>Reassuring; sudden drop = aplastic crisis</td></tr>
+            <tr data-step="3"><td class="k">WBC</td><td class="v"><span data-count="13.5" data-dec="1">0</span> ×10⁹/L</td><td>5.0–14.5</td><td>Upper normal, common in SCD</td><td>Monitor temperature, infection signs</td></tr>
+            <tr data-step="3"><td class="k">Platelets</td><td class="v"><span data-count="380">0</span> ×10⁹/L</td><td>150–450</td><td>Normal</td><td>None</td></tr>
+            <tr data-step="4"><td class="k">Bilirubin (total)</td><td class="v hi">▲ <span data-count="2.8" data-dec="1">0</span> mg/dL</td><td>0.3–1.2</td><td>Hemolysis (mostly indirect)</td><td>Assess jaundice; explain it is expected</td></tr>
+            <tr data-step="4"><td class="k">LDH</td><td class="v hi">▲ <span data-count="650">0</span> U/L</td><td>~180–360</td><td>Ongoing hemolysis, tissue damage</td><td>Trend with treatment</td></tr>
+            <tr data-step="5"><td class="k">CRP</td><td class="v hi">▲ <span data-count="18">0</span> mg/L</td><td>&lt; 5</td><td>Inflammation: infarction, viral illness</td><td>Monitor fever</td></tr>
+            <tr data-step="5"><td class="k">Creatinine</td><td class="v"><span data-count="0.4" data-dec="1">0</span> mg/dL</td><td>0.3–0.7</td><td>Normal kidney function</td><td>Ibuprofen safe; keep watching output</td></tr>
+            <tr data-step="5"><td class="k">Urine SG</td><td class="v"><span data-count="1.010" data-dec="3">0</span></td><td>1.005–1.030</td><td>Dilute despite dehydration: isosthenuria</td><td>Judge hydration by intake, output, signs</td></tr>
+          </tbody>
+        </table>
+        <p class="lbl" style="margin-top:14px;color:#dfe8f7" data-step="6">Hb electrophoresis (on file): HbS 82% · HbF 15% · HbA2 3%, confirms HbSS; HbF rising on hydroxyurea → reinforce adherence. &nbsp;·&nbsp; Chest X-ray: clear, no infiltrate, acute chest syndrome excluded.</p>
+        <div class="src" data-step="1">Reference ranges as given in the case file (typical pediatric ranges; hospital ranges to confirm) · Hockenberry et al., 2023</div>
+      </section>
 
-  <!-- ============ 18 · THANK YOU ============ -->
-  <section class="scene" id="s-thanks">
-    <div class="thanks">
-      <h1 class="h1">Thank you</h1>
-      <div class="q serif">Questions &amp; discussion</div>
-      <div class="kicker">NURS 231</div>
-    </div>
-  </section>
+      <section class="scene" data-scene="Medications A">
+        <div class="kicker k-sec" data-step="1">5 · Medications and safe dose calculation · weight 18 kg</div>
+        <h2 data-step="1">Pain relief, <em>checked by weight</em></h2>
+        <table class="data sm" style="width:1660px;margin-top:10px">
+          <thead data-step="1"><tr><th style="width:250px">Drug · class</th><th style="width:220px">Order</th><th style="width:520px">Safe dose calculation</th><th style="width:130px">Safe?</th><th>Action · side effects · nursing</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td><b>Morphine</b><br><span class="k">opioid · HIGH-ALERT</span></td><td>1.5 mg IV q4h PRN pain ≥ 6/10</td><td class="calc" data-type>0.05–0.1 mg/kg × 18 kg
+= 0.9–1.8 mg per dose
+Ordered 1.5 mg → in range</td><td><span class="badge safe" data-late="1.9">✓ YES</span></td><td>Mu-opioid agonist · resp. depression, sedation, itch, constipation · <b>independent double-check</b>; sedation, RR, SpO₂ before and 15–30 min after; naloxone ready</td></tr>
+            <tr data-step="3"><td><b>Ibuprofen</b><br><span class="k">NSAID</span></td><td>180 mg PO q8h with food</td><td class="calc" data-type>5–10 mg/kg × 18 kg = 90–180 mg
+Daily: 180 × 3 = 540 mg
+Max 40 mg/kg/day = 720 mg → OK</td><td><span class="badge safe" data-late="1.9">✓ YES</span></td><td>Blocks prostaglandins · gastric irritation, kidney injury, bleeding · give with food; watch urine output, creatinine</td></tr>
+            <tr data-step="4"><td><b>Paracetamol</b><br><span class="k">analgesic, antipyretic</span></td><td>270 mg PO q6h</td><td class="calc" data-type>10–15 mg/kg × 18 kg = 180–270 mg
+Daily: 270 × 4 = 1,080 mg
+Max 75 mg/kg/day = 1,350 mg → OK</td><td><span class="badge safe" data-late="1.9">✓ YES</span></td><td>Central prostaglandin inhibition · liver toxicity in overdose · count all sources (home dose); oral syringe; record temperature</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">Dose ranges as listed in the group's case file (commonly cited pediatric doses) · confirm against the unit drug reference (e.g., Lexicomp Pediatric)</div>
+      </section>
 
-  <div id="grain"></div>
-  <div id="vignette"></div>
-  <div id="pagenum"></div>
-  <div id="progress"><i></i></div>
+      <section class="scene" data-scene="Medications B">
+        <div class="kicker k-sec" data-step="1">5 · Medications and safe dose calculation · weight 18 kg</div>
+        <h2 data-step="1">Fluids and <em>disease-modifying care</em></h2>
+        <table class="data sm" style="width:1660px;margin-top:10px">
+          <thead data-step="1"><tr><th style="width:250px">Drug · class</th><th style="width:220px">Order</th><th style="width:520px">Safe dose calculation</th><th style="width:130px">Safe?</th><th>Action · side effects · nursing</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td><b>D5 + 0.45% NaCl</b><br><span class="k">maintenance IV fluid</span></td><td>58 mL/h IV</td><td class="calc" data-type>Holliday-Segar: 1,000 mL
++ 50 mL × 8 kg = 1,400 mL/day
+÷ 24 h = 58 mL/h (1 × maint.)
+Last 24 h: 1,392 IV + 400 PO
+= 1,792 mL = 1.28 × (≤ 1.5 ×)</td><td><span class="badge safe" data-late="1.9">✓ YES</span></td><td>Corrects dehydration, lowers viscosity · overload raises acute chest risk · pump; hourly IV site check; strict I&amp;O</td></tr>
+            <tr data-step="3"><td><b>Folic acid</b><br><span class="k">vitamin B9</span></td><td>1 mg PO daily</td><td class="calc" data-type>Usual SCD dose: 1 mg/day
+Ordered 1 mg → OK</td><td><span class="badge safe" data-late="1.9">✓ YES</span></td><td>Supports red-cell production in hemolysis · side effects rare · teach to continue at home</td></tr>
+            <tr data-step="4"><td><b>Hydroxyurea</b><br><span class="k">antimetabolite · hazardous</span></td><td>360 mg PO daily (100 mg/mL)</td><td class="calc" data-type>15–35 mg/kg/day × 18 kg
+= 270–630 mg/day
+360 mg ÷ 18 kg = 20 mg/kg/day
+360 mg ÷ 100 mg/mL = 3.6 mL</td><td><span class="badge safe" data-late="1.9">✓ YES</span></td><td>Raises HbF → less sickling · neutropenia, low platelets, nausea, dark nails · CBC before continuing; gloves; oral syringe; pharmacist-approved taste masking</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">Dose ranges as listed in the group's case file (commonly cited pediatric doses) · confirm against the unit drug reference</div>
+      </section>
+
+      <!-- =================== PART 6 · Analysis, planning, evaluation =================== -->
+      <section class="scene" data-scene="Data clusters">
+        <div class="kicker k-sec" data-step="1">6 · Assessment: data clustering</div>
+        <h2 data-step="1">Four patterns <em>in the data</em></h2>
+        <table class="data lg" style="width:1300px;margin-top:16px">
+          <thead data-step="1"><tr><th style="width:230px">Cluster</th><th>Cues (subjective and objective)</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td class="k">1 · Pain</td><td>FACES 8/10 → 6/10 · shin and lumbar tenderness · guarding · refuses to walk · crying · HR 128 · shallow breathing</td></tr>
+            <tr data-step="3"><td class="k">2 · Fluid</td><td>Half-normal intake for 2 days in hot weather · dry lips and mucosa · UO 0.9 mL/kg/h · dilute urine (SG 1.010) · T 37.9 °C</td></tr>
+            <tr data-step="4"><td class="k">3 · Infection</td><td>Functional asplenia (spleen not palpable) · WBC 13.5 · CRP 18 · recent viral URTI · IV line · no flu vaccine</td></tr>
+            <tr data-step="5"><td class="k">4 · Family</td><td>~5 missed hydroxyurea doses · mother unsure of warning signs and fluid needs · tearful, feels guilty · missed flu vaccine</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">Source: group case study file (de-identified).</div>
+      </section>
+
+      <section class="scene" data-scene="Nursing diagnoses">
+        <div class="kicker k-sec" data-step="1">6 · Priority NANDA-I nursing diagnoses</div>
+        <h2 data-step="1">What we treat <em>first, and why</em></h2>
+        <table class="data lg" style="width:1660px;margin-top:10px">
+          <thead data-step="1"><tr><th style="width:60px">#</th><th>Diagnosis in PES format: <span class="pes-p">problem</span> · <span class="pes-e">related to</span> · <span class="pes-s">as evidenced by</span></th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td class="k">1</td><td><span class="pes-p">Acute pain</span> <span class="pes-e">related to tissue ischemia from vaso-occlusion in the bone marrow</span> <span class="pes-s">as evidenced by FACES 8/10, guarding both legs, refusal to bear weight, crying, HR 128/min</span></td></tr>
+            <tr data-step="3"><td class="k">2</td><td><span class="pes-p">Risk for deficient fluid volume</span> <span class="pes-s">as evidenced by risk factors: decreased oral intake, fever, hot weather, isosthenuria</span></td></tr>
+            <tr data-step="4"><td class="k">3</td><td><span class="pes-p">Risk for infection</span> <span class="pes-s">as evidenced by risk factors: functional asplenia, invasive IV line, incomplete seasonal vaccination</span></td></tr>
+            <tr data-step="5"><td class="k">4</td><td><span class="pes-p">Ineffective family health self-management</span> <span class="pes-e">related to insufficient knowledge of the regimen and difficulty giving medicine to a young child</span> <span class="pes-s">as evidenced by missed hydroxyurea doses, missed flu vaccine, and the mother not knowing which signs need an emergency visit</span></td></tr>
+          </tbody>
+        </table>
+        <p class="lbl" style="margin-top:18px;color:#dfe8f7;max-width:1660px" data-step="6">WHY THIS ORDER · Airway and breathing intact (SpO₂ 97%, clear X-ray) → active severe pain first, and it causes shallow breathing (acute chest risk) · fluid next: dehydration drives sickling (circulation) · infection: a safety risk that can turn life-threatening · family: the cause of this crisis and prevention of the next.</p>
+        <div class="src" data-step="1">NANDA-I terminology · prioritised by ABCs and Maslow · case file</div>
+      </section>
+
+      <section class="scene" data-scene="Plan: acute pain">
+        <div class="kicker k-sec" data-step="1">6 · Planning and implementation · diagnosis 1</div>
+        <h2 data-step="1">Acute pain: <em>relieve it, keep him breathing deeply</em></h2>
+        <div class="cards" style="margin:4px 0 18px">
+          <div class="card" style="flex:1" data-step="1"><span class="lbl">SHORT-TERM GOAL</span><div class="small-ok" style="font-size:26px;margin-top:6px">F.S. reports pain ≤ 4/10 on FACES within 2 h of each analgesic dose.</div></div>
+          <div class="card" style="flex:1" data-step="1"><span class="lbl">LONG-TERM GOAL</span><div class="small-ok" style="font-size:26px;margin-top:6px">Before discharge: pain ≤ 2/10, walks independently, sleeps through the night.</div></div>
+        </div>
+        <table class="data sm" style="width:1660px">
+          <thead data-step="1"><tr><th style="width:52%">Intervention</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td>FACES hourly while severe, and 15–30 min after each IV opioid dose</td><td>Regular age-appropriate reassessment guides prompt titration (NHLBI, 2014)</td></tr>
+            <tr data-step="2"><td><span class="badge dep">DEP</span> Scheduled paracetamol + ibuprofen; IV morphine PRN with independent double-check</td><td>Multimodal analgesia with an opioid for severe VOC; NSAIDs reduce opioid need (Brandow et al., 2020)</td></tr>
+            <tr data-step="3"><td>Sedation, RR and SpO₂ after each opioid dose; naloxone at the bedside</td><td>Children are at risk of opioid-induced respiratory depression (Hockenberry et al., 2023)</td></tr>
+            <tr data-step="3"><td>Warm compresses, gentle positioning with pillows; <b>no cold packs</b></td><td>Heat dilates vessels; cold constricts them and increases sickling (Hockenberry et al., 2023)</td></tr>
+            <tr data-step="4"><td>Atraumatic, family-centred: tablet games and drawing, mother holds him, topical anesthetic before blood tests</td><td>Non-drug methods and parental presence reduce pain and fear (Hockenberry et al., 2023)</td></tr>
+            <tr data-step="4"><td>Incentive spirometry, 10 breaths every 2 h while awake</td><td>Reduces acute chest syndrome in VOC with shallow breathing (NHLBI, 2014)</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">DEP = dependent (needs an order) · others independent</div>
+      </section>
+
+      <section class="scene" data-scene="Plan: fluid volume">
+        <div class="kicker k-sec" data-step="1">6 · Planning and implementation · diagnosis 2</div>
+        <h2 data-step="1">Risk for deficient fluid volume: <em>hydrate, but not too much</em></h2>
+        <div class="cards" style="margin:4px 0 18px">
+          <div class="card" style="flex:1" data-step="1"><span class="lbl">SHORT-TERM GOAL</span><div class="small-ok" style="font-size:26px;margin-top:6px">Urine output ≥ 1 mL/kg/h (≥ 18 mL/h) and moist mucous membranes over the next 24 h.</div></div>
+          <div class="card" style="flex:1" data-step="1"><span class="lbl">LONG-TERM GOAL</span><div class="small-ok" style="font-size:26px;margin-top:6px">Drinks his daily fluid target by mouth without IV support before discharge.</div></div>
+        </div>
+        <table class="data md" style="width:1660px">
+          <thead data-step="1"><tr><th style="width:52%">Intervention</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td>Strict intake and output; daily weight on the same scale</td><td>With isosthenuria, output and weight are more reliable than urine concentration (Hockenberry et al., 2023)</td></tr>
+            <tr data-step="2"><td><span class="badge dep">DEP</span> IV fluid at 58 mL/h on a pump; total intake within 1–1.5 × maintenance</td><td>Hydration lowers viscosity; excess fluid raises pulmonary edema and acute chest risk (NHLBI, 2014)</td></tr>
+            <tr data-step="3"><td>Offer his preferred drinks (water, laban, juice) every hour, with a sticker chart</td><td>Choices and rewards fit his developmental stage and improve cooperation (Hockenberry et al., 2023)</td></tr>
+            <tr data-step="3"><td>Check for overload every 4 h: crackles, rising RR, edema</td><td>Early detection prevents respiratory complications (NHLBI, 2014)</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">DEP = dependent (needs an order) · others independent</div>
+      </section>
+
+      <section class="scene" data-scene="Plan: infection">
+        <div class="kicker k-sec" data-step="1">6 · Planning and implementation · diagnosis 3</div>
+        <h2 data-step="1">Risk for infection: <em>a spleen that no longer guards</em></h2>
+        <div class="cards" style="margin:4px 0 18px">
+          <div class="card" style="flex:1" data-step="1"><span class="lbl">SHORT-TERM GOAL</span><div class="small-ok" style="font-size:26px;margin-top:6px">Remains afebrile (&lt; 38.5 °C) with a clean IV site throughout admission.</div></div>
+          <div class="card" style="flex:1" data-step="1"><span class="lbl">LONG-TERM GOAL</span><div class="small-ok" style="font-size:26px;margin-top:6px">Receives the influenza vaccine before discharge; family states 3 ways to prevent infection.</div></div>
+        </div>
+        <table class="data md" style="width:1660px">
+          <thead data-step="1"><tr><th style="width:52%">Intervention</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td>Temperature every 4 h; report ≥ 38.5 °C at once for blood culture and IV antibiotics per protocol</td><td>Functional asplenia allows overwhelming bacterial sepsis to develop rapidly (Hockenberry et al., 2023)</td></tr>
+            <tr data-step="2"><td>Hand hygiene and aseptic IV care; inspect the IV site every hour</td><td>Standard precautions reduce healthcare-associated infection</td></tr>
+            <tr data-step="3"><td><span class="badge dep">COLLAB</span> With the physician: influenza vaccine before discharge; schedule the PPSV23 booster</td><td>Vaccination is a key prevention measure in SCD (Hockenberry et al., 2023)</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">COLLAB = collaborative · others independent</div>
+      </section>
+
+      <section class="scene" data-scene="Plan: family self-management">
+        <div class="kicker k-sec" data-step="1">6 · Planning and implementation · diagnosis 4 · family-centred</div>
+        <h2 data-step="1">Family self-management: <em>prevent the next crisis</em></h2>
+        <div class="cards" style="margin:4px 0 18px">
+          <div class="card" style="flex:1" data-step="1"><span class="lbl">SHORT-TERM GOAL</span><div class="small-ok" style="font-size:26px;margin-top:6px">Within 24 h the mother states at least 4 warning signs that need an urgent hospital visit.</div></div>
+          <div class="card" style="flex:1" data-step="1"><span class="lbl">LONG-TERM GOAL</span><div class="small-ok" style="font-size:26px;margin-top:6px">Before discharge the mother gives hydroxyurea correctly by oral syringe; both parents describe the home plan.</div></div>
+        </div>
+        <table class="data sm" style="width:1660px">
+          <thead data-step="1"><tr><th style="width:52%">Intervention</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td>Assess knowledge, beliefs and learning style; teach in Arabic with teach-back</td><td>Teach-back confirms understanding and corrects misconceptions (Hockenberry et al., 2023)</td></tr>
+            <tr data-step="2"><td>Acknowledge the mother's guilt and stress; crises can happen even with good care</td><td>Emotional support improves parental coping and participation in care</td></tr>
+            <tr data-step="3"><td><span class="badge dep">COLLAB</span> Pharmacist: acceptable way to give hydroxyurea (taste, timing) and a reminder routine</td><td>Simple, practical strategies improve adherence to disease-modifying therapy</td></tr>
+            <tr data-step="3"><td><span class="badge dep">COLLAB</span> Hematology clinic nurse; genetic counselling information; premarital screening for the siblings</td><td>Both parents are carriers: each pregnancy has a 25% chance of HbSS</td></tr>
+            <tr data-step="4"><td>Give and explain the Arabic education leaflet</td><td>Written material reinforces verbal teaching at home</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">COLLAB = collaborative · others independent</div>
+      </section>
+
+      <section class="scene" data-scene="Evaluation">
+        <div class="kicker k-sec" data-step="1">6 · Evaluation · day 4</div>
+        <h2 data-step="1">Did we get there? <em>Goal by goal</em></h2>
+        <table class="data sm" style="width:1660px;margin-top:8px">
+          <thead data-step="1"><tr><th style="width:190px">Diagnosis</th><th style="width:330px">Goal</th><th style="width:190px">Status</th><th>Evidence</th><th>Modification</th></tr></thead>
+          <tbody>
+            <tr data-step="2"><td class="k">Pain</td><td>≤ 4/10 within 2 h of analgesia</td><td><span class="badge met">MET</span></td><td>FACES 3/10 2 h after doses from day 2 evening</td><td>Morphine only twice on day 3 → oral analgesics</td></tr>
+            <tr data-step="2"><td class="k">Pain</td><td>≤ 2/10, walking, sleeping</td><td><span class="badge part">PARTIAL</span></td><td>Walks to bathroom with support · FACES 3/10 · wakes once</td><td>Continue oral analgesia · physiotherapy · reassess</td></tr>
+            <tr data-step="3"><td class="k">Fluid</td><td>UO ≥ 1 mL/kg/h, moist mucosa</td><td><span class="badge met">MET</span></td><td>UO 1.4–1.8 mL/kg/h · moist lips</td><td>Reduce IV as oral intake rises</td></tr>
+            <tr data-step="3"><td class="k">Fluid</td><td>Oral target without IV</td><td><span class="badge part">PARTIAL</span></td><td>~1,100 of 1,400 mL/day by mouth</td><td>Hourly drink plan with rewards; stop IV at target</td></tr>
+            <tr data-step="4"><td class="k">Infection</td><td>Afebrile, clean IV site</td><td><span class="badge met">MET</span></td><td>T 36.8–37.4 °C since day 3 · site clean</td><td>Continue monitoring</td></tr>
+            <tr data-step="4"><td class="k">Infection</td><td>Flu vaccine; 3 prevention measures</td><td><span class="badge met">MET</span></td><td>Vaccine day 4 · hand washing, vaccines, avoiding sick contacts</td><td>None</td></tr>
+            <tr data-step="5"><td class="k">Family</td><td>Mother states ≥ 4 warning signs</td><td><span class="badge met">MET</span></td><td>States 5 signs by teach-back</td><td>None</td></tr>
+            <tr data-step="5"><td class="k">Family</td><td>Gives hydroxyurea correctly</td><td><span class="badge part">PARTIAL</span></td><td>Oral syringe in a little juice · taken 2 of 3 days</td><td>Pharmacist review · phone alarm · nurse call</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">Source: group case study file · no goal "not met"</div>
+      </section>
+
+      <!-- =================== PART 7 · Discharge, education, reflection, references =================== -->
+      <section class="scene" data-scene="METHOD discharge plan">
+        <div class="kicker k-sec" data-step="1">7 · Discharge plan (METHOD) and education material</div>
+        <h2 data-step="1">Going home <em>safely</em></h2>
+        <div class="row" style="gap:28px;margin-top:6px">
+          <table class="data sm" style="width:1100px">
+            <tbody>
+              <tr data-step="2"><td class="k">M · Medicines</td><td>Hydroxyurea 360 mg (3.6 mL) daily, same time, oral syringe, gloves, stored safely · folic acid 1 mg daily · paracetamol 270 mg q6h + ibuprofen 180 mg q8h with food, up to 3 days then PRN · report fever, mouth sores, bruising</td></tr>
+              <tr data-step="2"><td class="k">E · Environment</td><td>Avoid extreme heat and sudden cold (cold pools, AC blasts) · play with rest breaks · school when pain-free, letter for water bottle and toilet access</td></tr>
+              <tr data-step="3"><td class="k">T · Treatment</td><td>FACES pain diary · warm compresses · extra fluids at the first sign of pain · temperature twice daily for 3 days</td></tr>
+              <tr data-step="3" class="flag"><td class="k">H · Health teaching</td><td><b>ER now for:</b> fever ≥ 38.5 °C · chest pain, cough, breathing difficulty · sudden pallor, weakness, swollen abdomen · one-sided weakness, facial droop, speech difficulty, severe headache · erection &gt; 2 h · pain not relieved at home · vaccines up to date · genetic counselling</td></tr>
+              <tr data-step="4"><td class="k">O · Outpatient</td><td>Hematology clinic in 1 week with CBC · nurse call within 3 days · school nurse informed · yearly transcranial Doppler and eye checks</td></tr>
+              <tr data-step="4"><td class="k">D · Diet</td><td>About 1.4–1.8 L/day (6–7 cups), more in heat or fever · water bottle at school · balanced diet · no iron unless prescribed</td></tr>
+            </tbody>
+          </table>
+          <div class="card" style="flex:1" data-step="5">
+            <span class="lbl">EDUCATION MATERIAL · tri-fold leaflet (Arabic)</span>
+            <p class="ar" style="font-size:36px;line-height:1.4;margin:14px 0 16px;color:#fff;font-weight:600">أزمة الألم في فقر الدم المنجلي: كيف أحمي طفلي؟</p>
+            <ol class="small-ok ar" style="font-size:26px;line-height:1.55;color:#dbe3f2;list-style:none;padding:0;margin:0 0 6px"><li style="font-size:26px;margin:0">١. ما هو المرض</li><li style="font-size:26px;margin:0">٢. مسببات النوبة</li><li style="font-size:26px;margin:0">٣. الماء كل يوم</li><li style="font-size:26px;margin:0">٤. الأدوية</li><li style="font-size:26px;margin:0">٥. العناية بالألم في البيت</li><li style="font-size:26px;margin:0">٦. <span class="hi">متى تروح الطوارئ فوراً</span></li><li style="font-size:26px;margin:0">٧. الوقاية والمتابعة</li></ol>
+            <div class="small-ok" style="font-size:24px;line-height:1.5;color:#dbe3f2;margin-top:14px">For F.S.: <b>“My Water Superhero”</b> sticker chart · plain language, primary-school level · sources on the back · instructor approval first</div>
+          </div>
+        </div>
+        <div class="src" data-step="1">Source: group case study file · NHLBI, 2014 · Hockenberry et al., 2023</div>
+      </section>
+
+      <section class="scene" data-scene="Group reflection">
+        <div class="kicker k-sec" data-step="1">7 · Group reflection · Gibbs' reflective cycle</div>
+        <h2 data-step="1">What this case <em>taught us</em></h2>
+        <table class="data sm" style="width:1660px;margin-top:8px">
+          <tbody>
+            <tr data-step="2"><td class="k">Description</td><td>We cared for F.S., a 6-year-old in an acute vaso-occlusive crisis, and his family: from severe pain (FACES 8/10) on admission to a discharge plan with an Arabic leaflet.</td></tr>
+            <tr data-step="2"><td class="k">Feelings</td><td>Concern at seeing a young child in severe pain and afraid of needles; empathy for his mother's guilt about the missed doses; growing confidence as his pain fell.</td></tr>
+            <tr data-step="3"><td class="k">Evaluation</td><td><b>Went well:</b> multimodal analgesia and comfort measures (FACES 3/10 by day 3); teach-back (mother named 5 warning signs). <b>Harder:</b> assessing pain in a frightened child; hydroxyurea adherence (2 of 3 days).</td></tr>
+            <tr data-step="3"><td class="k">Analysis</td><td>Care fitted to his developmental stage and his family worked (Hockenberry et al., 2023); adherence needs practical, continued support, not one teaching session.</td></tr>
+            <tr data-step="4"><td class="k">Conclusion</td><td>Pain control, hydration and family education must go together; the family is the key to preventing the next crisis.</td></tr>
+            <tr data-step="4"><td class="k">Action plan</td><td>Use FACES and distraction from the first contact · start teach-back early · involve the pharmacist and clinic nurse for adherence · check vaccines on admission.</td></tr>
+            <tr data-step="5"><td class="k">One point each</td><td><b>Rakan Alrashidi:</b> SCD burden is high here, so prevention starts with premarital screening · <b>Abdullah Alsalamah:</b> linking each sign to its pathophysiology made our decisions clearer · <b>Abdulaziz Alrashidi:</b> the genogram shows risks the chart does not · <b>Rakan Alsuwaida:</b> developmental stage changes how we explain procedures · <b>Ibrahim Alabiky:</b> check every pediatric dose by weight, including the daily maximum · <b>Salman Alayyaf:</b> prioritising diagnoses tells us what to do first · <b>Ahmad Alheji:</b> discharge teaching works best in the family's language with teach-back</td></tr>
+            <tr data-step="5"><td class="k">Teamwork</td><td>Splitting the case by section, then reviewing each other's parts, kept it consistent; our main challenge was time.</td></tr>
+          </tbody>
+        </table>
+        <div class="src" data-step="1">Gibbs, 1988 (reflective cycle)</div>
+      </section>
+
+      <section class="scene" data-scene="References">
+        <div class="kicker k-sec" data-step="1">7 · References · APA 7th edition</div>
+        <h2 data-step="1">References</h2>
+        <ol class="refs small-ok" style="max-width:1660px;margin-top:14px">
+          <li data-step="1">Al-Qurashi, M. M., El-Mouzan, M. I., Al-Herbish, A. S., Al-Salloum, A. A., &amp; Al-Omar, A. A. (2008). The prevalence of sickle cell disease in Saudi children and adolescents: A community-based survey. <i>Saudi Medical Journal, 29</i>(10), 1480–1483.</li>
+          <li data-step="1">Brandow, A. M., Carroll, C. P., Creary, S., Edwards-Elliott, R., Glassberg, J., Hurley, R. W., Kutlar, A., Seisa, M., Stinson, J., Strouse, J. J., Yusuf, F., Zempsky, W., &amp; Lang, E. (2020). American Society of Hematology 2020 guidelines for sickle cell disease: Management of acute and chronic pain. <i>Blood Advances, 4</i>(12), 2656–2701.</li>
+          <li data-step="1">Brandow, A. M., &amp; Liem, R. I. (2022). Advances in the diagnosis and treatment of sickle cell disease. <i>Journal of Hematology &amp; Oncology, 15</i>(1), 20. https://doi.org/10.1186/s13045-022-01237-z</li>
+          <li data-step="1">Gibbs, G. (1988). <i>Learning by doing: A guide to teaching and learning methods</i>. Further Education Unit, Oxford Polytechnic.</li>
+          <li data-step="1">Hamed, N. F., Alatawi, Y. D. A., &amp; AlKabbani, D. M. Z. (2024). Prevalence, risk factors, and complications of sickle cell disease in Saudi Arabia: A systematic review. <i>Cureus, 16</i>(7), e65263. https://doi.org/10.7759/cureus.65263</li>
+          <li data-step="1">Hockenberry, M. J., Duffy, E. A., &amp; Gibbs, K. D. (Eds.). (2023). <i>Wong's nursing care of infants and children</i> (12th ed.). Elsevier.</li>
+          <li data-step="1">Kavanagh, P. L., Fasipe, T. A., &amp; Wun, T. (2022). Sickle cell disease: A review. <i>JAMA, 328</i>(1), 57–68. https://doi.org/10.1001/jama.2022.10233</li>
+          <li data-step="1">Ministry of Health. (n.d.). <i>Immunization schedule</i>. Kingdom of Saudi Arabia. https://www.moh.gov.sa/en/HealthAwareness/EducationalContent/vaccination/Pages/vaccination1.aspx</li>
+          <li data-step="1">National Heart, Lung, and Blood Institute. (2014). <i>Evidence-based management of sickle cell disease: Expert panel report, 2014</i>. U.S. Department of Health and Human Services.</li>
+          <li data-step="1">Thomson, A. M., McHugh, T. A., Oron, A. P., Teply, C., Lonberg, N., Vilchis Tella, V., Wilner, L. B., Fuller, K., Hagins, H., Aboagye, R. G., Aboye, M. B., Abu-Gharbieh, E., Abu-Zaid, A., Addo, I. Y., Ahinkorah, B. O., Ahmad, A., AlRyalat, S. A. S., Amu, H., Aravkin, A. Y., . . . Kassebaum, N. J. (2023). Global, regional, and national prevalence and mortality burden of sickle cell disease, 2000–2021: A systematic analysis from the Global Burden of Disease Study 2021. <i>The Lancet Haematology, 10</i>(8), e585–e599. https://doi.org/10.1016/S2352-3026(23)00118-7</li>
+          <li data-step="1">World Health Organization. (2007). <i>Growth reference data for 5–19 years</i>. https://www.who.int/tools/growth-reference-data-for-5to19-years</li>
+        </ol>
+      </section>
+    </div>
+
+    <div id="footleft" class="chrome">NURS 312</div>
+    <div id="pageno" class="chrome"></div>
+    <div id="help"></div>
+    <div id="flash"></div>
+  </div>
 </div>
 
-<!-- overlays (outside the stage so they stay readable on any screen) -->
-<div id="flash"></div>
 <div id="blank"></div>
+<div id="overview"></div>
 <div id="keytest"></div>
-<div id="loader"><div><i></i>Loading</div></div>
-<div id="help"><div class="inner">
-  <h2>Controls</h2>
-  <p>A presentation clicker works like a keyboard, so every button below also works on your clicker. Press D to see what your clicker's buttons send.</p>
-  <table>
-    <tr><td>→ ↓ PageDown Space N Enter · left-click</td><td>Next click</td></tr>
-    <tr><td>← ↑ PageUp Backspace · right-click</td><td>Back</td></tr>
-    <tr><td>F or F5</td><td>Full screen on / off</td></tr>
-    <tr><td>B or .</td><td>Black screen (next press brings the picture back)</td></tr>
-    <tr><td>W or ,</td><td>White screen</td></tr>
-    <tr><td>P</td><td>Open the presenter view (notes, timer, next click)</td></tr>
-    <tr><td>G or O</td><td>Overview of every click</td></tr>
-    <tr><td>number, then Enter</td><td>Jump to that page (for example 7 Enter)</td></tr>
-    <tr><td>Home / End</td><td>First / last click</td></tr>
-    <tr><td>H or ?</td><td>This help</td></tr>
-    <tr><td>D</td><td>Key tester on / off</td></tr>
-    <tr><td>L</td><td>Progress line on / off</td></tr>
-    <tr><td>Esc</td><td>Close any overlay</td></tr>
-  </table>
-  <p style="margin-top:20px">Keys pressed with Ctrl, Alt or Cmd are ignored. Add <b>?lite</b> to the address for weak laptops.</p>
-</div></div>
-<div id="overview"><div class="inner">
-  <h2>Overview</h2>
-  <div class="hint">Arrows or clicker: move · Enter or Space: jump · Esc: close · Run tools/make-thumbnails to refresh pictures</div>
-  <div id="ov-grid"></div>
-</div></div>
+<div id="progress"></div>
+<div id="digits"></div>
+<div id="loader"><span></span>Loading</div>
 
+<!-- classic scripts only: file:// pages cannot use modules or fetch -->
 <script src="vendor/gsap.min.js"></script>
-<script src="assets/thumbs/thumbs.js" onerror="void 0"></script>
-<script src="js/engine.js"></script>
+<script src="settings.js"></script>
+<script src="assets/thumbs/thumbs.js" onerror="window.THUMBS = window.THUMBS || {}"></script>
 <script src="js/particles.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/scenes-part1.js"></script>
+<script src="js/scenes-part2.js"></script>
 <script src="js/scenes-part3.js"></script>
-<script src="js/scenes-part45.js"></script>
+<script src="js/scenes-part4.js"></script>
+<script src="js/scenes-part5.js"></script>
+<script src="js/scenes-part6.js"></script>
+<script src="js/scenes-part7.js"></script>
 <script src="js/deck.js"></script>
 </body>
 </html>
