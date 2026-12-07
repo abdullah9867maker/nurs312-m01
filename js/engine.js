@@ -122,7 +122,7 @@
   /* ------------------------------------------------------------------
      Builder (B) handed to deck.js
      ------------------------------------------------------------------ */
-  var curShape = 0, lastScene = null, partCount = 0;
+  var curShape = 0, lastScene = null, partCount = 0, currentPresenter = null;
   function makeBuilder() {
     var B = {};
     B.t = function () { return tl.duration(); };
@@ -132,10 +132,10 @@
       var root = node ? (typeof node === 'string' ? $(node) : node) : $('section.scene[data-scene="' + title + '"]');
       if (!root) { console.error('No markup for scene "' + title + '". Add <section class="scene" data-scene="' + title + '"> to index.html.'); root = el('section', 'scene'); $('#scenes').appendChild(root); }
       var t = tl.duration();
-      if (presenter) {
-        partCount++;
-        if (!$('.presenter-tag', root)) { var tag = el('div', 'kicker presenter-tag', 'Presenter: ' + esc(presenter)); root.insertBefore(tag, root.firstChild); }
-      }
+      if (presenter) { partCount++; currentPresenter = presenter; }
+      // every page shows who is presenting it (the first page of a part starts a new presenter)
+      var shown = presenter || currentPresenter;
+      if (shown && !$('.presenter-tag', root)) { var tag = el('div', 'kicker presenter-tag', 'Presenter: ' + esc(shown)); root.insertBefore(tag, root.firstChild); }
       gsap.set(root, { autoAlpha: 0 });
       if (lastScene && lastScene.root) tl.to(lastScene.root, { autoAlpha: 0, duration: 0.6, ease: 'power1.in' }, t);
       tl.set(root, { autoAlpha: 1 }, t + 0.35);

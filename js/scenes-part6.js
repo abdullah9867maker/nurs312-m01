@@ -1,29 +1,17 @@
 /* =====================================================================
-   scenes-part6.js — Part 6 · Salman Alayyaf · pages 18–24
-   Data clusters, priority diagnoses, goals and interventions, evaluation.
+   scenes-part6.js — Part 6 · Salman Alayyaf · pages 19–23
+   Priority diagnoses, goals and interventions.
    ===================================================================== */
 Deck.extras.part6 = function (B) {
   var P = Deck.settings.parts[5].presenter;
-  var side = { x: 2.85, y: -0.2, z: 0, scale: 0.42, tilt: 0, spin: 0.05, lock: 0, swirl: 1.2 };
+
 
   K.page(B, {
-    title: 'Data clusters', presenter: P, key: 'clusters',
-    cloud: ['network', Object.assign({}, side, { opacity: 0.55 })],
+    title: 'Nursing diagnoses', presenter: P, key: 'diagnoses',
     bg: ['#0b1226', '#04060c'],
-    notes: [
-      'Thank you, Ibrahim. We grouped his data into four patterns.',
-      'Cluster one, pain: FACES 8 then 6, tenderness of the shins and lower back, guarding, refusing to walk, crying, heart rate 128 and shallow breathing.',
-      'Cluster two, fluid: half his normal intake for two days in hot weather, dry lips, urine output 0.9 mL/kg/h, dilute urine from isosthenuria, and a temperature of 37.9.',
-      'Cluster three, infection: functional asplenia, WBC 13.5, CRP 18, a recent viral infection, an IV line, and no flu vaccine this season.',
-      'Cluster four, family: about five missed hydroxyurea doses, a mother unsure of warning signs and fluid needs, tearful and feeling guilty, and the missed flu vaccine.'
-    ]
-  });
-
-  K.page(B, {
-    title: 'Nursing diagnoses', key: 'diagnoses',
     cloud: ['network', { x: 0, y: -0.2, z: -2.5, scale: 0.7, opacity: 0.12 }],
     notes: [
-      'From these clusters, four NANDA-I diagnoses in PES format: problem, related to, as evidenced by.',
+      'Thank you, Ibrahim. From these clusters, four NANDA-I diagnoses in PES format: problem, related to, as evidenced by.',
       'Priority one: Acute pain related to tissue ischemia from vaso-occlusion in the bone marrow, as evidenced by FACES 8 out of 10, guarding of both legs, refusal to bear weight, crying and a heart rate of 128.',
       'Priority two: Risk for deficient fluid volume. A risk diagnosis has no signs, so it is written with risk factors: decreased intake, fever, hot weather and isosthenuria.',
       'Priority three: Risk for infection, with risk factors functional asplenia, an invasive IV line and incomplete seasonal vaccination.',
@@ -70,19 +58,8 @@ Deck.extras.part6 = function (B) {
       'Diagnosis four, the family. Short-term: within 24 hours the mother states at least four warning signs. Long-term: she gives hydroxyurea correctly by oral syringe, and both parents describe the home plan.',
       'We assess their knowledge, beliefs and learning style and teach in Arabic with teach-back. We acknowledge the mother\'s guilt and reassure her that crises can happen even with good care.',
       'With the pharmacist we find an acceptable way to give hydroxyurea and a reminder routine. We refer to the hematology clinic nurse and offer genetic counselling information, because both parents are carriers and each pregnancy has a 25 percent chance of HbSS.',
-      'Finally, we give and explain our Arabic education leaflet, which you will see in the last part.'
+      'Finally, we give and explain our Arabic education leaflet, which you will see in the last part. Now Ahmad will present the evaluation and discharge plan.'
     ]
   });
 
-  K.page(B, {
-    title: 'Evaluation', key: 'evaluation',
-    cloud: ['network', { x: 0, y: -0.2, z: -2.5, scale: 0.7, opacity: 0.1 }],
-    notes: [
-      'Evaluation on day 4.',
-      'Pain: the short-term goal was met, FACES 3 two hours after doses from the evening of day 2, and he needed morphine only twice on day 3, so he moved to oral analgesics. The long-term goal is partially met: he walks to the bathroom with support and wakes once at night, so we continue oral analgesia and add physiotherapy.',
-      'Fluid: urine output 1.4 to 1.8, moist lips: met. Drinking by mouth is partially met, about 1,100 of 1,400 mL, so we use an hourly drink plan with rewards and stop the IV once he reaches the target.',
-      'Infection: both goals met. He has been afebrile since day 3 with a clean site, received the flu vaccine on day 4, and his mother named hand washing, vaccines and avoiding sick contacts.',
-      'Family: the mother stated five warning signs by teach-back: met. Giving hydroxyurea is partially met; he took it on 2 of 3 days, so the plan is a pharmacist review, a phone alarm and a nurse follow-up call. Now Ahmad will present the discharge plan.'
-    ]
-  });
 };

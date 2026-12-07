@@ -1,6 +1,6 @@
 /* =====================================================================
-   scenes-part1.js — Part 1 · Rakan Alrashidi · pages 1–3
-   Title, child introduction, disease overview and statistics.
+   scenes-part1.js — Part 1 · Rakan Alrashidi · pages 1–4
+   Title, child introduction, disease overview and statistics, pediatric A&P.
    ===================================================================== */
 Deck.extras.part1 = function (B) {
   var P = Deck.settings.parts[0].presenter;
@@ -35,7 +35,18 @@ Deck.extras.part1 = function (B) {
       'Sickle cell disease is autosomal recessive. One change in the beta-globin gene, valine instead of glutamic acid at position 6, makes haemoglobin S. HbSS, which F.S. has, is the most severe common form.',
       'Worldwide, about 7.74 million people were living with SCD in 2021. The Global Burden of Disease study estimated 376,000 deaths linked to SCD that year, about 11 times the number recorded as the direct cause of death. 81,100 of these deaths were in children under 5. Source: Thomson and colleagues, 2023.',
       'In Saudi Arabia, a national community survey of 45,682 children found 24 per 10,000 with SCD, and 145 per 10,000 in the Eastern Province. Caveat: this survey is from 2008, so it is older than five years; we use it as background only.',
-      'A 2024 systematic review links the high Saudi burden partly to consanguineous marriage, which matters for this family. The most common painful complication is the vaso-occlusive crisis, a leading cause of admission. Now I hand over to Abdullah for the pathophysiology.'
+      'A 2024 systematic review links the high Saudi burden partly to consanguineous marriage, which matters for this family. The most common painful complication is the vaso-occlusive crisis, a leading cause of admission.'
+    ]
+  });
+
+  K.page(B, {
+    title: 'Why children', key: 'aandp',
+    cloud: ['anatomy', { x: 3.02, y: -0.1, z: 0, scale: 0.36, tilt: 0.2, spin: 0.1, lock: 0, opacity: 0.55, swirl: 1.2 }],
+    notes: [
+      'Before the pathophysiology: why does this crisis look the way it does in a child? Five pediatric differences explain F.S.',
+      'In children, active red marrow fills the long bones and the spine, so marrow ischemia explains his pain in the shins and lower back. Repeated splenic infarction causes functional asplenia, often before age 5, so he is at high risk from encapsulated bacteria such as Streptococcus pneumoniae.',
+      'Sickling in the kidney medulla means he cannot concentrate urine, so he loses water easily. Children also need more fluid per kilogram. Two days of poor drinking were enough to start this crisis.',
+      'Protective fetal haemoglobin falls after infancy, which is why crises become more frequent in the school years, exactly his age. Now I hand over to Abdullah for the pathophysiology.'
     ]
   });
 };

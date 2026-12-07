@@ -1,28 +1,18 @@
 /* =====================================================================
-   scenes-part2.js — Part 2 · Abdullah Alsalamah · pages 4–8
-   Pediatric A&P, cause and pathogenesis, textbook vs. F.S.,
+   scenes-part2.js — Part 2 · Abdullah Alsalamah · pages 5–8
+   Cause and pathogenesis, textbook vs. F.S.,
    book-based and patient-based schematic diagrams.
    ===================================================================== */
 Deck.extras.part2 = function (B) {
   var P = Deck.settings.parts[1].presenter;
 
-  K.page(B, {
-    title: 'Why children', presenter: P, key: 'aandp',
-    cloud: ['anatomy', { x: 3.02, y: -0.1, z: 0, scale: 0.36, tilt: 0.2, spin: 0.1, lock: 0, opacity: 0.55, swirl: 1.2 }],
-    bg: ['#0a1224', '#04060c'],
-    notes: [
-      'Thank you, Rakan. First: why does this crisis look the way it does in a child? Five pediatric differences explain F.S.',
-      'In children, active red marrow fills the long bones and the spine, so marrow ischemia explains his pain in the shins and lower back. Repeated splenic infarction causes functional asplenia, often before age 5, so he is at high risk from encapsulated bacteria such as Streptococcus pneumoniae.',
-      'Sickling in the kidney medulla means he cannot concentrate urine, so he loses water easily. Children also need more fluid per kilogram. Two days of poor drinking were enough to start this crisis.',
-      'Protective fetal haemoglobin falls after infancy, which is why crises become more frequent in the school years, exactly his age.'
-    ]
-  });
 
   K.page(B, {
-    title: 'From gene to crisis', key: 'pathogenesis',
+    title: 'From gene to crisis', presenter: P, key: 'pathogenesis',
+    bg: ['#0a1224', '#04060c'],
     cloud: ['occlusion', { x: 2.75, y: 1.62, z: -1, scale: 0.2, tilt: 0.1, spin: 0, lock: 1, lockAngle: 0, opacity: 0.5, swirl: 1.0, flow: 0 }],
     notes: [
-      'The cause: both parents carry HbS, they are HbAS, and they are first cousins. F.S. inherited one HbS gene from each parent, so he is HbSS.',
+      'Thank you, Rakan. The cause: both parents carry HbS, they are HbAS, and they are first cousins. F.S. inherited one HbS gene from each parent, so he is HbSS.',
       'Three triggers came together for F.S.: dehydration from heat and poor intake, a viral upper respiratory infection, and about five missed hydroxyurea doses in two weeks. Other known triggers are cold, hypoxia, acidosis, fever and stress.',
       'This is the vicious cycle. When oxygen is low, HbS polymerises into rigid strands. Red cells become sickle-shaped, stiff and sticky, and block small vessels. That causes local hypoxia, which causes more sickling.',
       'Two results: infarction of the bone marrow releases inflammatory mediators and causes severe pain. And sickled cells live only 10 to 20 days instead of 120, which causes chronic hemolytic anemia, jaundice and high reticulocytes.'

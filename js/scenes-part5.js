@@ -1,6 +1,6 @@
 /* =====================================================================
-   scenes-part5.js — Part 5 · Ibrahim Alabiky · pages 15–17
-   Laboratory findings, medications with safe dose calculations.
+   scenes-part5.js — Part 5 · Ibrahim Alabiky · pages 15–18
+   Laboratory findings, medications with safe dose calculations, data clustering.
    Every calculation was rechecked against the case file (weight 18 kg).
    ===================================================================== */
 Deck.extras.part5 = function (B) {
@@ -38,7 +38,19 @@ Deck.extras.part5 = function (B) {
       'Fluids and the long-term medicines.',
       'IV fluid: dextrose 5% with 0.45% sodium chloride at 58 mL per hour. Holliday-Segar: 1,000 mL for the first 10 kg plus 50 mL for each of the next 8 kg is 1,400 mL a day, divided by 24 is 58 mL per hour, one times maintenance. In the last 24 hours he received 1,392 IV plus 400 oral, 1,792 mL, which is 1.28 times maintenance, within the safe limit of 1 to 1.5. Too much fluid raises the risk of acute chest syndrome, so we use a pump and strict intake and output.',
       'Folic acid 1 mg daily, the usual dose in SCD: safe. It supports red-cell production; we teach the family to continue it at home.',
-      'Hydroxyurea 360 mg daily. Range: 15 to 35 mg per kg per day times 18 is 270 to 630 mg; his dose is 20 mg per kg per day: safe. The solution is 100 mg per mL, so 3.6 mL. It is a hazardous drug: gloves, oral syringe, CBC before continuing, and with pharmacist approval a little sweet drink if he refuses the taste. Now Salman will present our analysis and care plan.'
+      'Hydroxyurea 360 mg daily. Range: 15 to 35 mg per kg per day times 18 is 270 to 630 mg; his dose is 20 mg per kg per day: safe. The solution is 100 mg per mL, so 3.6 mL. It is a hazardous drug: gloves, oral syringe, CBC before continuing, and with pharmacist approval a little sweet drink if he refuses the taste.'
+    ]
+  });
+
+  K.page(B, {
+    title: 'Data clusters', key: 'clusters',
+    cloud: ['network', { x: 2.85, y: -0.2, z: 0, scale: 0.42, tilt: 0, spin: 0.05, lock: 0, swirl: 1.2, opacity: 0.55 }],
+    notes: [
+      'Next, we grouped all his data into four patterns.',
+      'Cluster one, pain: FACES 8 then 6, tenderness of the shins and lower back, guarding, refusing to walk, crying, heart rate 128 and shallow breathing.',
+      'Cluster two, fluid: half his normal intake for two days in hot weather, dry lips, urine output 0.9 mL/kg/h, dilute urine from isosthenuria, and a temperature of 37.9.',
+      'Cluster three, infection: functional asplenia, WBC 13.5, CRP 18, a recent viral infection, an IV line, and no flu vaccine this season.',
+      'Cluster four, family: about five missed hydroxyurea doses, a mother unsure of warning signs and fluid needs, tearful and feeling guilty, and the missed flu vaccine. Now Salman will present our nursing diagnoses and care plan.'
     ]
   });
 };
